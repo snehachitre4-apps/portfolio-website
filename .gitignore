@@ -1,0 +1,61 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+appsettings.Development.json
+
+# JavaScript / Node
+node_modules/
+.next/
+.nuxt/
+.svelte-kit/
+.astro/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Java / Maven / Gradle
+target/
+.gradle/
+*.jar
+*.war
+*.class
+.mvn/
+
+# .NET / C#
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Databases & local artifacts
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+docker-data/
+
+# Logs & temp files
+*.log
+npm-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# Test output (Playwright, added in a later checkpoint)
+test-results/
+playwright-report/
