@@ -1,0 +1,59 @@
+---
+// Wall bookshelf: one row per shelf, the Astronomy Tools bookend at the end of the last row.
+import { getCollection } from 'astro:content';
+import { arrangeShelves } from '../lib/projects';
+import BookSpine from './BookSpine.astro';
+import AstronomyBookend from './AstronomyBookend.astro';
+
+const entries = await getCollection('projects');
+const projects = entries.map((e) => ({ id: e.id, ...e.data }));
+const shelves = arrangeShelves(projects);
+const heights = [90, 97, 86, 94, 88, 95];
+---
+
+<section class="bookshelf" aria-labelledby="shelf-heading">
+  <h2 id="shelf-heading" class="visually-hidden">Projects on the bookshelf</h2>
+  {
+    shelves.map((shelf, i) => (
+      <ul class="row" aria-label={`Shelf ${shelf.shelf}`}>
+        {shelf.projects.map((p, j) => (
+          <BookSpine
+            id={p.id}
+            title={p.title}
+            status={p.status}
+            spineColor={p.spineColor}
+            framework={p.framework}
+            backend={p.backend}
+            topics={p.topics}
+            height={heights[(i * 3 + j) % heights.length] ?? 90}
+          />
+        ))}
+        {i === shelves.length - 1 && <AstronomyBookend />}
+      </ul>
+    ))
+  }
+</section>
+
+<style>
+  .bookshelf {
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--color-wood-dark);
+    box-shadow: inset 0 0 0 6px var(--color-wood);
+  }
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 14rem;
+    margin: 0;
+    padding: var(--space-3) var(--space-3) 0;
+    list-style: none;
+    overflow-x: auto;
+    border-bottom: 14px solid var(--color-wood);
+    background: linear-gradient(var(--color-wall-shadow), var(--color-wood-dark) 85%);
+  }
+  .row + .row {
+    margin-top: var(--space-3);
+  }
+</style>

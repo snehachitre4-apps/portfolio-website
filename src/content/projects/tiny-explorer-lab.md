@@ -10,7 +10,7 @@ topics: [early-childhood, science, crafts, origami]
 status: planned
 shelf: 2
 order: 2
-spineColor: "#3f7f8c"
+spineColor: "#356c77"
 milestones:
   - label: Activity, age and materials data with safety notes
   - label: Filter rules and fold-step API with tests

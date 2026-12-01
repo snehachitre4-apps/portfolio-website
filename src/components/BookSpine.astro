@@ -1,0 +1,84 @@
+---
+// One project as a book spine. Click behavior is added in Checkpoint 8.
+import { readableTextColor } from '../lib/color';
+
+interface Props {
+  id: string;
+  title: string;
+  status: 'planned' | 'building' | 'done';
+  spineColor: string;
+  framework: string;
+  backend: string;
+  topics: readonly string[];
+  height: number;
+}
+
+const { id, title, status, spineColor, framework, backend, topics, height } = Astro.props;
+const ink = readableTextColor(spineColor);
+---
+
+<li class="book" style={`--book-height: ${height}%`}>
+  <button
+    type="button"
+    class="spine"
+    style={`--spine: ${spineColor}; --spine-ink: ${ink}`}
+    data-project-id={id}
+    data-framework={framework}
+    data-backend={backend}
+    data-topics={topics.join(' ')}
+    aria-label={`${title}, ${status}`}
+  >
+    <span class="band" aria-hidden="true"></span>
+    <span class="title">{title}</span>
+    <span class="band" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+  .book {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+  }
+  .spine {
+    height: var(--book-height);
+    width: clamp(2.6rem, 5vw, 3.4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding: var(--space-2) 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 4px 4px 2px 2px;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 18%, transparent 82%, rgb(0 0 0 / 0.22)),
+      var(--spine);
+    color: var(--spine-ink);
+    box-shadow: inset 0 6px 0 rgb(255 255 255 / 0.12), inset 0 -6px 0 rgb(0 0 0 / 0.15);
+    cursor: pointer;
+    filter: brightness(var(--shelf-dim));
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      filter var(--duration-slow) var(--ease-out);
+  }
+  .spine:hover {
+    transform: translateY(-6px);
+  }
+  .title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+  .band {
+    width: 70%;
+    height: 3px;
+    flex: none;
+    background: currentColor;
+    opacity: 0.45;
+  }
+</style>

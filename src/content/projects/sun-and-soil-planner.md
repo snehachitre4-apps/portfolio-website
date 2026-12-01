@@ -11,7 +11,7 @@ status: planned
 onDesk: true
 shelf: 1
 order: 4
-spineColor: "#5b7f3a"
+spineColor: "#4e6f31"
 milestones:
   - label: Zone, frost-date and companion-planting data
   - label: Sun exposure and planting-date rules with tests
