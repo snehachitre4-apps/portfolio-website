@@ -1,0 +1,78 @@
+---
+// The desk lamp: a button that switches between daylight and evening (src/scripts/lamp.ts).
+// A paper tag and a pulsing bulb invite the first click; after that the tag shows only on hover or focus.
+---
+
+<button type="button" class="lamp" data-lamp aria-pressed="false" aria-label="Desk lamp: evening light">
+  <span class="hint" data-lamp-hint aria-hidden="true">Turn on the lamp →</span>
+  <svg viewBox="0 0 160 200" aria-hidden="true">
+    <ellipse cx="60" cy="190" rx="44" ry="8" fill="#3b2a1e" />
+    <rect x="56" y="80" width="8" height="110" fill="#2f4a3f" transform="rotate(-8 60 190)" />
+    <rect x="58" y="70" width="70" height="7" fill="#2f4a3f" transform="rotate(28 60 74)" />
+    <path d="M100 82 L150 112 L118 140 Z" fill="#3f6b5a" />
+    <ellipse class="bulb" cx="134" cy="126" rx="10" ry="6" fill="#fff1c2" />
+  </svg>
+</button>
+
+<style>
+  .lamp {
+    position: relative;
+    display: block;
+    width: clamp(5rem, 11vw, 8.5rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  svg {
+    /* Mirrored so the shade points at the notebook */
+    transform: scaleX(-1);
+    filter: drop-shadow(-6px 10px 8px rgb(30 15 5 / 0.35));
+  }
+  .lamp:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+  .bulb {
+    opacity: calc(0.3 + var(--night) * 0.7);
+    filter: drop-shadow(0 0 calc(var(--night) * 10px) rgb(255 214 140 / 0.9));
+  }
+  /* Until the lamp has been used once, the bulb breathes gently */
+  .lamp:not(.used) .bulb {
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px rgb(255 214 140 / 0.95));
+    }
+  }
+  .hint {
+    position: absolute;
+    right: 100%;
+    top: 18%;
+    margin-right: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    background: #fbf7ef;
+    color: #33281f;
+    font: italic 500 0.8rem/1.2 var(--font-heading);
+    white-space: nowrap;
+    box-shadow: 0 3px 6px rgb(30 15 5 / 0.3);
+    transform: rotate(-4deg);
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+  .lamp.used .hint {
+    opacity: 0;
+  }
+  .lamp.used:hover .hint,
+  .lamp.used:focus-visible .hint {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lamp:not(.used) .bulb {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
