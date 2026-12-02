@@ -1,0 +1,40 @@
+---
+// Small things on the desk: a pencil cup and an origami crane. Decorative only.
+---
+
+<div class="desk-items-left" aria-hidden="true">
+  <svg class="cup" viewBox="0 0 60 80" width="52">
+    <rect x="18" y="0" width="4" height="40" fill="#e0b84a" transform="rotate(-10 20 40)"></rect>
+    <rect x="30" y="4" width="4" height="36" fill="#3f6fa0"></rect>
+    <rect x="36" y="0" width="16" height="44" fill="#d9c49a" transform="rotate(12 44 44)"></rect>
+    <path d="M10 34 H50 L46 78 H14Z" fill="#7a5230"></path>
+    <path d="M10 34 H50 L49.4 40 H10.6Z" fill="#8f6440"></path>
+  </svg>
+  <svg class="crane" viewBox="0 0 90 60" width="78">
+    <polygon points="45,40 5,12 40,30" fill="#f2b8c6"></polygon>
+    <polygon points="45,40 85,8 52,30" fill="#e89cb0"></polygon>
+    <polygon points="40,30 52,30 45,40 30,44" fill="#f7cfd9"></polygon>
+    <polygon points="30,44 18,20 34,38" fill="#e89cb0"></polygon>
+  </svg>
+</div>
+
+<style>
+  .desk-items-left {
+    position: absolute;
+    left: 4%;
+    top: -2.6rem;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-4);
+    pointer-events: none;
+  }
+  .crane {
+    margin-bottom: -0.6rem;
+    filter: drop-shadow(2px 4px 2px rgb(0 0 0 / 0.2));
+  }
+  @media (max-width: 45rem) {
+    .desk-items-left {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+// Sleek projects section below the room: filter chips and a card grid.
+import { getCollection } from 'astro:content';
+import { arrangeShelves } from '../lib/projects';
+import { buildFilterOptions } from '../lib/filters';
+import { backendName, frameworkName, slugToLabel } from '../lib/labels';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = arrangeShelves((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }))).flatMap((s) => s.projects);
+const options = buildFilterOptions(projects);
+const groups = [
+  { key: 'backends', label: 'Backend', values: options.backends, name: backendName },
+  { key: 'frameworks', label: 'Frontend', values: options.frameworks, name: frameworkName },
+  { key: 'topics', label: 'Topic', values: options.topics, name: slugToLabel },
+] as const;
+---
+
+<section class="projects" id="projects" aria-labelledby="projects-heading">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2 id="projects-heading">Seven projects, seven <em>frameworks</em></h2>
+    <p class="lede">
+      Each project pairs a different JavaScript frontend with a backend in Node.js, Python, Java or .NET, built around something
+      I love: painting, astronomy, woodworking, gardening and more.
+    </p>
+
+    <div class="filters" data-filters>
+      {
+        groups.map((g) => (
+          <div class="group" role="group" aria-label={`Filter by ${g.label.toLowerCase()}`}>
+            <span class="group-label" aria-hidden="true">{g.label}</span>
+            <div class="chips">
+              {g.values.map((v) => (
+                <button type="button" class="chip" aria-pressed="false" data-group={g.key} data-value={v}>
+                  {g.name(v)}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+      <button type="button" class="clear" data-clear hidden>Clear filters</button>
+    </div>
+
+    <p class="count" role="status" data-count>Showing all {projects.length} projects</p>
+    <ul class="grid" role="list">
+      {projects.map((p) => <ProjectCard {...p} />)}
+    </ul>
+    <p class="empty" data-empty hidden>No projects match those filters yet.</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/project-filters';
+</script>
+
+<style>
+  .projects {
+    background: var(--s-bg);
+    color: var(--s-fg);
+    padding-block: clamp(3rem, 8vw, 4.5rem) 3rem;
+    color-scheme: dark;
+  }
+  .wrap {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px));
+  }
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--s-accent);
+  }
+  h2 {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h2 em {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--s-accent);
+  }
+  .lede {
+    max-width: 60ch;
+    margin: 0 0 1.75rem;
+    color: var(--s-muted);
+  }
+  .filters {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .group {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .group-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--s-muted);
+  }
+  .chip,
+  .clear {
+    font: 500 0.8rem/1 var(--font-body);
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--s-line);
+    background: transparent;
+    color: var(--s-muted);
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .chip:hover,
+  .clear:hover {
+    color: var(--s-fg);
+    border-color: var(--s-line-strong);
+  }
+  .chip[aria-pressed='true'] {
+    color: var(--s-bg);
+    background: var(--s-fg);
+    border-color: var(--s-fg);
+  }
+  .clear {
+    justify-self: start;
+    border-style: dashed;
+  }
+  .clear[hidden] {
+    display: none;
+  }
+  .chip:focus-visible,
+  .clear:focus-visible {
+    outline: 2px solid var(--s-focus);
+    outline-offset: 2px;
+  }
+  .count {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: var(--s-muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .empty {
+    color: var(--s-muted);
+    padding-block: 2rem;
+  }
+  @media (max-width: 40rem) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

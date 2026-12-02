@@ -6,7 +6,16 @@
   - Default is daylight.
   - If the visitor's system is dark, evening is used, unless the lamp saved "day".
   - data-theme="evening" or "day" on <html> (set by the desk lamp later) overrides the system.
+  - The room's materials (wall, wood, floor) keep their colors at night; the evening
+    look comes from --night, which fades in shadows and lamp light (see Room.astro).
 */
+
+/* Registered so the day/evening fade can be animated. */
+@property --night {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
 
 :root {
   /* Daylight */
@@ -21,8 +30,39 @@
   --color-focus: #1f5fa8;
   --color-lamp-glow: rgb(255 214 140 / 0);
   --shelf-dim: 1;
+  --night: 0;
+
+  /* Room materials (same in day and evening) */
+  --room-wall: #e9dcc6;
+  --room-wall-stripe: #e1d1b6;
+  --room-wainscot: #c9b08c;
+  --room-wainscot-line: #b4987a;
+  --room-wainscot-cap: #b08f68;
+  --room-floor: #9a6b45;
+  --room-floor-line: #845a37;
+  --room-desk: #a06b40;
+  --room-desk-edge: #b67d4d;
+  --room-window-frame: #f4ece0;
+  --room-curtain: #a24a3a;
+  --room-curtain-fold: #8e3e30;
+  --sky-day-top: #9fd0ee;
+  --sky-day-bottom: #e8f4fb;
+  --sky-night-top: #0b1330;
+  --sky-night-bottom: #23345e;
+  --room-hill: #7da36a;
 
   color-scheme: light;
+
+  /* Sleek sections below the room (dark in both themes) */
+  --s-bg: #12100e;
+  --s-panel: #1b1815;
+  --s-panel-raised: #25201c;
+  --s-line: #2d2723;
+  --s-line-strong: #4a4038;
+  --s-fg: #efe7dc;
+  --s-muted: #a89a8a;
+  --s-accent: #e0875f;
+  --s-focus: #8fc1ff;
 
   /* Type */
   --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -51,15 +91,14 @@
   :root:not([data-theme='day']) {
     --color-wall: #2a221c;
     --color-wall-shadow: #1f1915;
-    --color-wood: #6b4529;
-    --color-wood-dark: #442b19;
     --color-paper: #f3e7cf;
     --color-ink: #f1e6d3;
     --color-ink-muted: #c4b29a;
     --color-accent: #e0875f;
     --color-focus: #8fc1ff;
     --color-lamp-glow: rgb(255 196 110 / 0.35);
-    --shelf-dim: 0.7;
+    --shelf-dim: 0.9;
+    --night: 1;
     color-scheme: dark;
   }
 }
@@ -67,14 +106,13 @@
 :root[data-theme='evening'] {
   --color-wall: #2a221c;
   --color-wall-shadow: #1f1915;
-  --color-wood: #6b4529;
-  --color-wood-dark: #442b19;
   --color-paper: #f3e7cf;
   --color-ink: #f1e6d3;
   --color-ink-muted: #c4b29a;
   --color-accent: #e0875f;
   --color-focus: #8fc1ff;
   --color-lamp-glow: rgb(255 196 110 / 0.35);
-  --shelf-dim: 0.7;
+  --shelf-dim: 0.9;
+  --night: 1;
   color-scheme: dark;
 }

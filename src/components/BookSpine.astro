@@ -1,5 +1,5 @@
 ---
-// One project as a book spine. Click behavior is added in Checkpoint 8.
+// One project as a book spine. Clicking it puts the project on the desk and jumps to its card (src/scripts/desk-swap.ts).
 import { readableTextColor } from '../lib/color';
 
 interface Props {
@@ -26,7 +26,8 @@ const ink = readableTextColor(spineColor);
     data-framework={framework}
     data-backend={backend}
     data-topics={topics.join(' ')}
-    aria-label={`${title}, ${status}`}
+    aria-label={`${title}, ${status}. Show project`}
+    aria-pressed="false"
   >
     <span class="band" aria-hidden="true"></span>
     <span class="title">{title}</span>
@@ -68,12 +69,19 @@ const ink = readableTextColor(spineColor);
       filter var(--duration-slow) var(--ease-out);
   }
   .spine:hover,
-  .spine:focus-visible {
+  .spine:focus-visible,
+  .spine[aria-pressed='true'] {
     transform: translateY(-8px) rotate(-1.5deg);
+  }
+  /* The book that is open on the desk */
+  .spine[aria-pressed='true'] {
+    outline: 2px solid rgb(255 236 190 / 0.85);
+    outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
     .spine:hover,
-    .spine:focus-visible {
+    .spine:focus-visible,
+    .spine[aria-pressed='true'] {
       transform: none;
     }
   }

@@ -90,7 +90,7 @@
   .lower {
     position: relative;
     flex: 1;
-    min-height: clamp(13rem, 28vw, 19rem);
+    min-height: clamp(19rem, 34vw, 24rem);
     margin-top: var(--space-4);
   }
   .wainscot {
@@ -105,12 +105,11 @@
     inset: 45% 0 0;
     background: repeating-linear-gradient(90deg, var(--room-floor) 0 160px, var(--room-floor-line) 160px 163px);
   }
+  /* The desk sits in normal flow so the room grows with whatever is on it (e.g. a stacked notebook on phones) */
   .desk {
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    top: 32%;
-    bottom: 0;
+    position: relative;
+    margin: clamp(5.5rem, 11vw, 7.5rem) 8% 0;
+    padding-bottom: var(--space-4);
     transform: translate3d(calc(var(--tx) * -14px), calc(var(--ty) * -6px), 0);
     transition: transform 0.4s var(--ease-out);
   }

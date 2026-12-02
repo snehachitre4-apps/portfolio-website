@@ -1,35 +1,80 @@
 ---
-// The study room. Checkpoint 5: header + bookshelf. The desk arrives in Checkpoint 6.
+// Home: the study room first, then the sleek projects section.
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Room from '../components/Room.astro';
+import RoomWindow from '../components/RoomWindow.astro';
 import Bookshelf from '../components/Bookshelf.astro';
+import OpenNotebook from '../components/OpenNotebook.astro';
+import DeskItems from '../components/DeskItems.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import { pickDeskProject } from '../lib/projects';
+import { shortLabel } from '../lib/labels';
 import { site } from '../data/site';
+
+const projects = (await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }));
+const desk = pickDeskProject(projects);
 ---
 
 <BaseLayout>
-  <div class="room">
-    <header>
+  <Room>
+    <Fragment slot="sign">
       <h1>{site.name}</h1>
       <p class="tagline">{site.tagline}</p>
-    </header>
-    <Bookshelf />
-  </div>
+    </Fragment>
+    <RoomWindow slot="window" />
+    <Bookshelf slot="shelf" />
+    <Fragment slot="desk">
+      <DeskItems />
+      {
+        projects.map((p) => (
+          <OpenNotebook
+            id={p.id}
+            onDesk={p.id === desk?.id}
+            visible={p.id === desk?.id}
+            title={p.title}
+            pitch={p.pitch}
+            status={p.status}
+            tags={[shortLabel(p.frontendLabel), p.backendLabel, ...p.databases]}
+            milestones={p.milestones}
+            repoUrl={p.repoUrl}
+            demoUrl={p.demoUrl}
+          />
+        ))
+      }
+    </Fragment>
+  </Room>
+  <p class="cue"><a href="#projects">See all projects</a></p>
+  <ProjectsSection />
 </BaseLayout>
 
+<script>
+  import '../scripts/desk-swap';
+</script>
+
 <style>
-  .room {
-    max-width: 60rem;
-    margin: 0 auto;
-    padding: var(--space-5) var(--space-3);
-  }
-  header {
-    text-align: center;
-    margin-bottom: var(--space-4);
-  }
   h1 {
     font-size: var(--text-xl);
+    margin: 0;
+  }
+  .cue {
+    margin: 0;
+    padding: var(--space-3) 0;
+    text-align: center;
+    background: var(--s-bg);
+  }
+  .cue a {
+    color: var(--s-muted);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .cue a:hover {
+    color: var(--s-fg);
   }
   .tagline {
     color: var(--color-ink-muted);
-    margin: 0;
+    margin: var(--space-1) 0 0;
   }
 </style>

@@ -1,0 +1,188 @@
+---
+// A project shown as an open notebook on the desk. One is rendered per project;
+// only the desk project is visible until a book is clicked (src/scripts/desk-swap.ts).
+interface Milestone {
+  label: string;
+  done: boolean;
+}
+
+interface Props {
+  id: string;
+  onDesk: boolean;
+  visible: boolean;
+  title: string;
+  pitch: string;
+  status: 'planned' | 'building' | 'done';
+  tags: string[];
+  milestones: Milestone[];
+  repoUrl?: string | undefined;
+  demoUrl?: string | undefined;
+}
+
+const { id, onDesk, visible, title, pitch, status, tags, milestones, repoUrl, demoUrl } = Astro.props;
+const kicker = !onDesk ? 'From the shelf' : status === 'planned' ? 'Up next on the desk' : 'Currently building';
+---
+
+<article class="notebook" aria-labelledby={`desk-title-${id}`} data-notebook={id} tabindex="-1" hidden={!visible}>
+  <div class="page left">
+    <p class="kicker">{kicker}</p>
+    <h2 id={`desk-title-${id}`}>{title}</h2>
+    <p class="pitch">{pitch}</p>
+    <ul class="tags" aria-label="Tech stack">
+      {tags.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+  <div class="page right">
+    <p class="kicker">Milestones</p>
+    <ol class="milestones">
+      {
+        milestones.map((m) => (
+          <li class:list={{ done: m.done }}>
+            <span class="box" aria-hidden="true">{m.done ? '✓' : ''}</span>
+            {m.label}
+            {m.done && <span class="visually-hidden"> (done)</span>}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="links">
+      {repoUrl && <a href={repoUrl}>Code</a>}
+      {demoUrl && <a href={demoUrl}>Live demo</a>}
+      {!repoUrl && !demoUrl && <span>Code and demo links coming soon</span>}
+    </p>
+    <p class="links"><a href={`#project-${id}`}>See project card</a></p>
+  </div>
+</article>
+
+<style>
+  .notebook[hidden] {
+    display: none;
+  }
+  @keyframes open-notebook {
+    from {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(48deg) translateY(1.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .notebook {
+      animation: none;
+    }
+  }
+  .notebook {
+    --paper-ink: #33281f;
+    --paper-muted: #6b5a4b;
+    --paper-rule: #e6dccb;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 34rem);
+    margin-top: var(--space-2);
+    animation: open-notebook 0.5s var(--ease-out);
+    transform: perspective(1000px) rotateX(22deg);
+    transform-origin: bottom center;
+    filter: drop-shadow(0 14px 12px rgb(30 15 5 / 0.35));
+  }
+  .page {
+    min-width: 0;
+    padding: var(--space-3) var(--space-3) var(--space-4);
+    color: var(--paper-ink);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    background:
+      repeating-linear-gradient(transparent 0 23px, var(--paper-rule) 23px 24px),
+      #fbf7ef;
+  }
+  .left {
+    border-radius: 8px 0 0 8px;
+    box-shadow: inset -14px 0 16px -12px rgb(0 0 0 / 0.3);
+  }
+  .right {
+    border-radius: 0 8px 8px 0;
+    box-shadow: inset 14px 0 16px -12px rgb(0 0 0 / 0.3);
+  }
+  .kicker {
+    margin: 0 0 var(--space-1);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b5523b;
+  }
+  h2 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.2rem;
+  }
+  .pitch {
+    margin: 0;
+    color: var(--paper-muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #efe3cc;
+    color: #5e3b22;
+    font-size: 0.68rem;
+  }
+  .milestones {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2px;
+  }
+  .milestones li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+  .box {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1.5px solid var(--paper-muted);
+    border-radius: 3px;
+    font-size: 0.6rem;
+    line-height: 0.7rem;
+    text-align: center;
+    color: #4e6f31;
+  }
+  .done {
+    color: var(--paper-muted);
+    text-decoration: line-through;
+  }
+  .links {
+    display: flex;
+    gap: var(--space-3);
+    margin: var(--space-2) 0 0;
+    color: #b5523b;
+  }
+  .links a {
+    color: #a3442f;
+    font-weight: 600;
+  }
+  @media (max-width: 34rem) {
+    .notebook {
+      grid-template-columns: 1fr;
+      transform: none;
+    }
+    .left,
+    .right {
+      border-radius: 8px;
+      box-shadow: none;
+    }
+    .left {
+      border-radius: 8px 8px 0 0;
+    }
+    .right {
+      border-radius: 0 0 8px 8px;
+    }
+  }
+</style>

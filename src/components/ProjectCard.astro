@@ -1,0 +1,154 @@
+---
+// One project in the sleek grid. Book spines scroll here (id="project-<id>").
+import { shortLabel } from '../lib/labels';
+
+interface Props {
+  id: string;
+  title: string;
+  pitch: string;
+  status: 'planned' | 'building' | 'done';
+  onDesk: boolean;
+  spineColor: string;
+  framework: string;
+  frontendLabel: string;
+  backend: string;
+  backendLabel: string;
+  databases: readonly string[];
+  topics: readonly string[];
+}
+
+const p = Astro.props;
+const pill = p.onDesk ? (p.status === 'planned' ? 'Up next' : 'On the desk') : { planned: 'Planned', building: 'Building', done: 'Done' }[p.status];
+const stack = [shortLabel(p.frontendLabel), p.backendLabel, ...p.databases];
+---
+
+<li
+  class="card"
+  id={`project-${p.id}`}
+  tabindex="-1"
+  style={`--c: ${p.spineColor}`}
+  data-project-card
+  data-framework={p.framework}
+  data-backend={p.backend}
+  data-topics={p.topics.join(' ')}
+>
+  <div class="top">
+    <h3>{p.title}</h3>
+    <span class:list={['pill', { next: p.onDesk }]}>{pill}</span>
+  </div>
+  <p>{p.pitch}</p>
+  <ul class="stack" aria-label="Tech stack">
+    {stack.map((s) => <li>{s}</li>)}
+  </ul>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.4rem 1.4rem 1.25rem 1.65rem;
+    border-radius: 14px;
+    background: var(--s-panel);
+    border: 1px solid var(--s-line);
+    overflow: hidden;
+    transition:
+      transform 0.25s var(--ease-out),
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  /* Spine-colored edge and a soft glow in the same color */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--c);
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(400px 160px at 0% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+    opacity: 0.6;
+    transition: opacity 0.25s;
+  }
+  .card:hover,
+  .card.flash {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--c) 60%, var(--s-line));
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  }
+  .card:hover::after,
+  .card.flash::after {
+    opacity: 1;
+  }
+  .card:focus-visible {
+    outline: 2px solid var(--s-focus);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .pill {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--s-line);
+    color: var(--s-muted);
+    white-space: nowrap;
+  }
+  .pill.next {
+    color: var(--s-bg);
+    background: #e9c46a;
+    border-color: #e9c46a;
+  }
+  p {
+    margin: 0;
+    color: var(--s-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stack li {
+    font-size: 0.75rem;
+    background: var(--s-panel-raised);
+    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card::after {
+      transition: none;
+    }
+    .card:hover,
+    .card.flash {
+      transform: none;
+    }
+  }
+</style>
