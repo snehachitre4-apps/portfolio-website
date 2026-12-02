@@ -3,8 +3,8 @@ title: Kata & Stillness
 pitch: Break down martial arts forms with tempo drills, paired with a calm meditation timer.
 framework: solid
 frontendLabel: SolidJS (TypeScript)
-backend: spring-boot
-backendLabel: Java Spring Boot
+backend: java
+backendLabel: Java (Spring Boot)
 databases: [MongoDB]
 topics: [martial-arts, meditation]
 status: planned

@@ -3,9 +3,9 @@ title: Sacred Sightlines
 pitch: Model seasonal sunbeams and solar alignments in ancient monuments across latitudes.
 framework: angular
 frontendLabel: Angular (Signals, TypeScript)
-backend: aspnet-core
-backendLabel: .NET (ASP.NET Core)
-databases: [PostgreSQL]
+backend: node
+backendLabel: Node.js (NestJS)
+databases: [PostgreSQL, Prisma]
 topics: [ancient-architecture, astronomy, science]
 status: planned
 shelf: 1

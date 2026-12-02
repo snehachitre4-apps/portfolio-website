@@ -3,9 +3,9 @@ title: Pigments & Fold
 pitch: Mix real acrylic pigments with wet-to-dry value shifts, and size paper for origami and crafts.
 framework: nextjs
 frontendLabel: React + Next.js (TypeScript)
-backend: spring-boot
-backendLabel: Java Spring Boot
-databases: [PostgreSQL]
+backend: node
+backendLabel: Node.js (Next.js Route Handlers)
+databases: [PostgreSQL, Drizzle ORM]
 topics: [acrylic-painting, origami, crafts]
 status: planned
 shelf: 1

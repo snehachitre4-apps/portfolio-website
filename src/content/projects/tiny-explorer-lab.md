@@ -3,9 +3,9 @@ title: Tiny Explorer Lab
 pitch: Screen-light sensory, craft and kitchen-science activities for ages five and under.
 framework: astro
 frontendLabel: Astro + React island + Motion (TypeScript)
-backend: aspnet-core
-backendLabel: .NET (ASP.NET Core Minimal API)
-databases: [SQLite, PostgreSQL]
+backend: node
+backendLabel: Node.js (Astro server endpoints)
+databases: [SQLite, Drizzle ORM]
 topics: [early-childhood, science, crafts, origami]
 status: planned
 shelf: 2

@@ -3,9 +3,9 @@ title: Sun & Soil Planner
 pitch: Map backyard sunlight to companion-planting rules and frost-date timelines.
 framework: svelte
 frontendLabel: SvelteKit (Svelte 5, TypeScript)
-backend: spring-boot
-backendLabel: Java Spring Boot
-databases: [PostgreSQL]
+backend: node
+backendLabel: Node.js (Fastify)
+databases: [PostgreSQL, Drizzle ORM]
 topics: [gardening, science]
 status: planned
 onDesk: true

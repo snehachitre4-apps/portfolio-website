@@ -9,9 +9,9 @@ import {
   type FilterableProject,
 } from '../../src/lib/filters';
 
-const garden: FilterableProject = { id: 'sun-and-soil', framework: 'svelte', backend: 'spring-boot', topics: ['gardening', 'science'] };
-const wood: FilterableProject = { id: 'joinery', framework: 'vue', backend: 'aspnet-core', topics: ['woodworking', 'crafts'] };
-const kata: FilterableProject = { id: 'kata', framework: 'solid', backend: 'spring-boot', topics: ['martial-arts'] };
+const garden: FilterableProject = { id: 'sun-and-soil', framework: 'svelte', backend: 'node', topics: ['gardening', 'science'] };
+const wood: FilterableProject = { id: 'joinery', framework: 'vue', backend: 'dotnet', topics: ['woodworking', 'crafts'] };
+const kata: FilterableProject = { id: 'kata', framework: 'solid', backend: 'java', topics: ['martial-arts'] };
 const all = [garden, wood, kata];
 
 describe('matchesFilters', () => {
@@ -25,7 +25,7 @@ describe('matchesFilters', () => {
   });
 
   it('treats different groups as AND', () => {
-    const filters = { frameworks: [], backends: ['spring-boot'], topics: ['gardening'] };
+    const filters = { frameworks: [], backends: ['node'], topics: ['gardening'] };
     expect(filterProjects(all, filters).map((p) => p.id)).toEqual(['sun-and-soil']);
   });
 
@@ -34,7 +34,7 @@ describe('matchesFilters', () => {
   });
 
   it('returns an empty list when nothing matches', () => {
-    const filters = { frameworks: ['vue'], backends: ['spring-boot'], topics: [] };
+    const filters = { frameworks: ['vue'], backends: ['java'], topics: [] };
     expect(filterProjects(all, filters)).toEqual([]);
   });
 });
@@ -43,7 +43,7 @@ describe('buildFilterOptions', () => {
   it('lists unique, sorted values from the data', () => {
     expect(buildFilterOptions(all)).toEqual({
       frameworks: ['solid', 'svelte', 'vue'],
-      backends: ['aspnet-core', 'spring-boot'],
+      backends: ['dotnet', 'java', 'node'],
       topics: ['crafts', 'gardening', 'martial-arts', 'science', 'woodworking'],
     });
   });
