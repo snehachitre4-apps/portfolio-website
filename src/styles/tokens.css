@@ -19,32 +19,32 @@
 
 :root {
   /* Daylight */
-  --color-wall: #efe6d6;
-  --color-wall-shadow: #e2d5bf;
-  --color-wood: #8a5a35;
-  --color-wood-dark: #5e3b22;
+  --color-wall: #ebeae5;
+  --color-wall-shadow: #dcdcd6;
+  --color-wood: #9a7552;
+  --color-wood-dark: #6b5240;
   --color-paper: #fbf7ef;
   --color-ink: #33281f;
   --color-ink-muted: #6b5a4b;
-  --color-accent: #b5523b;
+  --color-accent: #2f5d7c;
   --color-focus: #1f5fa8;
   --color-lamp-glow: rgb(255 214 140 / 0);
   --shelf-dim: 1;
   --night: 0;
 
   /* Room materials (same in day and evening) */
-  --room-wall: #e9dcc6;
-  --room-wall-stripe: #e1d1b6;
-  --room-wainscot: #c9b08c;
-  --room-wainscot-line: #b4987a;
-  --room-wainscot-cap: #b08f68;
-  --room-floor: #9a6b45;
-  --room-floor-line: #845a37;
-  --room-desk: #a06b40;
-  --room-desk-edge: #b67d4d;
-  --room-window-frame: #f4ece0;
-  --room-curtain: #a24a3a;
-  --room-curtain-fold: #8e3e30;
+  --room-wall: #e4e5e1;
+  --room-wall-stripe: #dadcd7;
+  --room-wainscot: #a9b8c3;
+  --room-wainscot-line: #97a7b3;
+  --room-wainscot-cap: #8798a5;
+  --room-floor: #b88a5f;
+  --room-floor-line: #a67a51;
+  --room-desk: #c39a6e;
+  --room-desk-edge: #d3ab80;
+  --room-window-frame: #f7f7f4;
+  --room-curtain: #2f5d7c;
+  --room-curtain-fold: #284f69;
   --sky-day-top: #9fd0ee;
   --sky-day-bottom: #e8f4fb;
   --sky-night-top: #0b1330;
@@ -53,25 +53,26 @@
 
   color-scheme: light;
 
-  /* Sleek sections below the room: warm cream by day, near-black in the evening (values below) */
-  --s-bg: #f6f0e6;
-  --s-panel: #fffaf2;
-  --s-panel-raised: #efe5d4;
-  --s-line: #e2d6c3;
-  --s-line-strong: #c9b79c;
-  --s-fg: #2a211a;
-  --s-muted: #6b5a4b;
-  --s-accent: #a8472f; /* 5.1:1 on the cream background */
+  /* Sections below the room ("Steady Ink & Linen"): warm linen by day, near-black in the evening (values below) */
+  --s-bg: #f4f1ea;
+  --s-panel: #fbf9f4;
+  --s-panel-raised: #ebe7de;
+  --s-line: #dcd6ca;
+  --s-line-strong: #c3bcae;
+  --s-fg: #1f2328;
+  --s-muted: #5b6168;
+  --s-accent: #2f5d7c; /* ink blue, 6.2:1 on linen; only for active states and key highlights */
   --s-focus: #1f5fa8;
   /* Cards and the About facts box: white with a warm border and soft shadow by day */
   --s-card: #ffffff;
-  --s-card-line: #d6c4a6;
-  --s-shadow: 0 1px 2px rgb(74 52 30 / 0.08), 0 6px 18px rgb(74 52 30 / 0.1);
-  --s-shadow-hover: 0 18px 36px rgb(74 52 30 / 0.18);
+  --s-card-line: #d2ccbf;
+  --s-shadow: 0 1px 2px rgb(31 35 40 / 0.06), 0 6px 18px rgb(31 35 40 / 0.08);
+  --s-shadow-hover: 0 18px 36px rgb(31 35 40 / 0.14);
 
   /* Type */
-  --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Calm, highly legible pair (brand guide): serif for headings, sans for reading */
+  --font-heading: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
@@ -94,27 +95,27 @@
 /* Evening values, shared by the two selectors below. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='day']) {
-    --color-wall: #2a221c;
-    --color-wall-shadow: #1f1915;
+    --color-wall: #1a1d21;
+    --color-wall-shadow: #15181b;
     --color-paper: #f3e7cf;
     --color-ink: #f1e6d3;
     --color-ink-muted: #c4b29a;
-    --color-accent: #e0875f;
+    --color-accent: #8fb6d1;
     --color-focus: #8fc1ff;
     --color-lamp-glow: rgb(255 196 110 / 0.35);
     --shelf-dim: 0.9;
     --night: 1;
-    --s-bg: #12100e;
-    --s-panel: #1b1815;
-    --s-panel-raised: #25201c;
-    --s-line: #2d2723;
-    --s-line-strong: #4a4038;
-    --s-fg: #efe7dc;
-    --s-muted: #a89a8a;
-    --s-accent: #e0875f;
+    --s-bg: #111417;
+    --s-panel: #191d21;
+    --s-panel-raised: #21262b;
+    --s-line: #2a3036;
+    --s-line-strong: #3f474f;
+    --s-fg: #e8e6e1;
+    --s-muted: #9aa1a8;
+    --s-accent: #8fb6d1;
     --s-focus: #8fc1ff;
-    --s-card: #1b1815;
-    --s-card-line: #2d2723;
+    --s-card: #191d21;
+    --s-card-line: #2a3036;
     --s-shadow: none;
     --s-shadow-hover: 0 18px 40px rgb(0 0 0 / 0.35);
     color-scheme: dark;
@@ -122,27 +123,27 @@
 }
 
 :root[data-theme='evening'] {
-  --color-wall: #2a221c;
-  --color-wall-shadow: #1f1915;
+  --color-wall: #1a1d21;
+  --color-wall-shadow: #15181b;
   --color-paper: #f3e7cf;
   --color-ink: #f1e6d3;
   --color-ink-muted: #c4b29a;
-  --color-accent: #e0875f;
+  --color-accent: #8fb6d1;
   --color-focus: #8fc1ff;
   --color-lamp-glow: rgb(255 196 110 / 0.35);
   --shelf-dim: 0.9;
   --night: 1;
-  --s-bg: #12100e;
-  --s-panel: #1b1815;
-  --s-panel-raised: #25201c;
-  --s-line: #2d2723;
-  --s-line-strong: #4a4038;
-  --s-fg: #efe7dc;
-  --s-muted: #a89a8a;
-  --s-accent: #e0875f;
+  --s-bg: #111417;
+  --s-panel: #191d21;
+  --s-panel-raised: #21262b;
+  --s-line: #2a3036;
+  --s-line-strong: #3f474f;
+  --s-fg: #e8e6e1;
+  --s-muted: #9aa1a8;
+  --s-accent: #8fb6d1;
   --s-focus: #8fc1ff;
-  --s-card: #1b1815;
-  --s-card-line: #2d2723;
+  --s-card: #191d21;
+  --s-card-line: #2a3036;
   --s-shadow: none;
   --s-shadow-hover: 0 18px 40px rgb(0 0 0 / 0.35);
   color-scheme: dark;

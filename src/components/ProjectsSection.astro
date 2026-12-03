@@ -1,12 +1,13 @@
 ---
 // Projects section below the room: a numbered chapter index, with a sticky filter index beside it on wide screens.
 import { getCollection } from 'astro:content';
-import { arrangeShelves } from '../lib/projects';
+import { indexOrder } from '../lib/projects';
 import { buildFilterOptions } from '../lib/filters';
 import { backendName, frameworkName, slugToLabel } from '../lib/labels';
 import ProjectCard from './ProjectCard.astro';
 
-const projects = arrangeShelves((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }))).flatMap((s) => s.projects);
+// Up-next first, then in progress, planned and done (see indexOrder)
+const projects = indexOrder((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data })));
 const options = buildFilterOptions(projects);
 const groups = [
   { key: 'backends', label: 'Backend', values: options.backends, name: backendName },
@@ -79,7 +80,7 @@ const groups = [
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--s-accent);
+    color: var(--s-muted);
   }
   h2 {
     margin: 0 0 0.9rem;
@@ -94,7 +95,7 @@ const groups = [
     font-family: var(--font-heading);
     font-weight: 500;
     letter-spacing: 0;
-    color: var(--s-accent);
+    color: inherit;
   }
   .lede {
     max-width: 60ch;
