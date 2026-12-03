@@ -1,10 +1,12 @@
 ---
-// Shared page shell: <head>, fonts, design tokens, skip link.
+// Shared page shell: <head>, fonts, design tokens, skip link, top bar and footer.
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { site } from '../data/site';
+import TopBar from '../components/TopBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title?: string;
@@ -25,11 +27,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <!-- Apply the desk lamp's saved choice before first paint (key matches THEME_STORAGE_KEY in src/lib/theme.ts). -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('snehas-workstation:theme');
+        if (t === 'day' || t === 'evening') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <TopBar />
     <main id="main">
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>

@@ -1,0 +1,61 @@
+---
+// Footer on every page.
+import { site } from '../data/site';
+
+const hasLinkedIn = !site.links.linkedin.startsWith('#');
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="inner">
+    <p>© {year} {site.name}. Built with Astro.</p>
+    <ul>
+      <li><a href={site.links.github} rel="me">GitHub</a></li>
+      {hasLinkedIn ? <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li> : <li><span>LinkedIn coming soon</span></li>}
+      <li><a href="#main">Back to top ↑</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    background: var(--s-bg);
+    transition:
+      background-color var(--duration-slow) var(--ease-out),
+      color var(--duration-slow) var(--ease-out);
+    color: var(--s-muted);
+    border-top: 1px solid var(--s-line);
+    font-size: var(--text-sm);
+  }
+  .inner {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: var(--space-4) max(1rem, env(safe-area-inset-left, 0px)) var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    color: var(--s-fg);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--s-focus);
+    outline-offset: 3px;
+  }
+</style>

@@ -59,7 +59,9 @@ const groups = [
     background: var(--s-bg);
     color: var(--s-fg);
     padding-block: clamp(3rem, 8vw, 4.5rem) 3rem;
-    color-scheme: dark;
+    transition:
+      background-color var(--duration-slow) var(--ease-out),
+      color var(--duration-slow) var(--ease-out);
   }
   .wrap {
     max-width: 70rem;

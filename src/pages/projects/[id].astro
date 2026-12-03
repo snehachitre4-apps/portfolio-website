@@ -94,7 +94,9 @@ const stack = [
       radial-gradient(60rem 22rem at 10% 0%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%),
       var(--s-bg);
     color: var(--s-fg);
-    color-scheme: dark;
+    transition:
+      background-color var(--duration-slow) var(--ease-out),
+      color var(--duration-slow) var(--ease-out);
   }
   .wrap {
     max-width: 64rem;
@@ -144,7 +146,7 @@ const stack = [
     padding: 0.25rem 0.55rem;
     border-radius: 999px;
     background: #e9c46a;
-    color: var(--s-bg);
+    color: #12100e;
   }
   h1 {
     margin: 0 0 var(--space-3);
@@ -240,7 +242,7 @@ const stack = [
   .milestones li::before {
     content: counter(m);
     color: var(--c);
-    filter: brightness(1.6);
+    filter: brightness(calc(1 + var(--night) * 0.6));
     font-weight: 700;
   }
   .milestones li.done {

@@ -1,6 +1,46 @@
 ---
-// Small things on the desk: a pencil cup and an origami crane. Decorative only.
+// Things on the desk: a vase of origami tulips, a pencil cup, an origami crane and a wooden ruler. Decorative only.
+
+// Each folded tulip: [x, y, light shade, dark shade, tilt in degrees]
+const tulips: [number, number, string, string, number][] = [
+  [24, 44, '#f2a0b4', '#d2678a', -22],
+  [50, 22, '#f3cd6a', '#d6a63c', -6],
+  [78, 18, '#ab9de0', '#8574c4', 6],
+  [102, 42, '#f4a77a', '#d77a4c', 22],
+  [42, 62, '#f4a77a', '#d77a4c', -12],
+  [84, 62, '#f2a0b4', '#d2678a', 12],
+];
 ---
+
+<svg class="vase" viewBox="0 0 124 170" aria-hidden="true">
+    <!-- stems -->
+    {tulips.map(([x, y, , , tilt]) => <path d={`M62 120 Q${(62 + x) / 2} ${(y + 120) / 2 + 10} ${x} ${y + 12}`} stroke="#5f8a45" stroke-width="2.4" fill="none" transform={`rotate(${tilt / 4} 62 120)`} />)}
+    <!-- folded leaves -->
+    <polygon points="62,112 20,80 46,104" fill="#6f9a52" />
+    <polygon points="62,112 106,78 78,104" fill="#4e7a3a" />
+    <!-- folded tulip heads: a light and a dark half meeting at the center crease -->
+    {
+      tulips.map(([x, y, light, dark, tilt]) => (
+        <g transform={`rotate(${tilt} ${x} ${y})`}>
+          <polygon points={`${x},${y + 15} ${x - 13},${y + 2} ${x - 13},${y - 12} ${x - 6},${y - 4} ${x},${y - 14}`} fill={light} />
+          <polygon points={`${x},${y + 15} ${x + 13},${y + 2} ${x + 13},${y - 12} ${x + 6},${y - 4} ${x},${y - 14}`} fill={dark} />
+        </g>
+      ))
+    }
+    <!-- faceted ceramic vase -->
+    <polygon points="44,112 80,112 88,140 74,168 50,168 36,140" fill="#4a6f8a" />
+    <polygon points="44,112 62,112 62,168 50,168 36,140" fill="#5d86a3" />
+    <rect x="42" y="106" width="40" height="8" rx="2" fill="#3c5d75" />
+</svg>
+
+<svg class="ruler" viewBox="0 0 200 22" aria-hidden="true">
+  <rect width="200" height="22" rx="2" fill="#d9b77e" />
+  <rect width="200" height="4" y="18" fill="#c19a5b" />
+  {Array.from({ length: 39 }, (_, i) => (
+    <rect x={6 + i * 5} y="0" width="1" height={i % 10 === 0 ? 10 : i % 5 === 0 ? 7 : 4} fill="#6b4a2a" />
+  ))}
+  {[0, 1, 2, 3].map((n) => <text x={6 + n * 50 + 2} y="17" font-size="6" fill="#6b4a2a">{n}</text>)}
+</svg>
 
 <div class="desk-items-left" aria-hidden="true">
   <svg class="cup" viewBox="0 0 60 80" width="52">
@@ -21,19 +61,40 @@
 <style>
   .desk-items-left {
     position: absolute;
-    left: 4%;
+    left: calc(1.5% + 9.5rem);
     top: -2.6rem;
     display: flex;
     align-items: flex-end;
     gap: var(--space-4);
     pointer-events: none;
   }
+  /* The vase stands at the back-left corner of the desk, taller than everything else */
+  .vase {
+    position: absolute;
+    left: 1.5%;
+    top: -8.6rem;
+    width: 8.5rem;
+    pointer-events: none;
+    filter: drop-shadow(3px 6px 4px rgb(30 15 5 / 0.3));
+  }
+  /* A wooden ruler lying at an angle on the left side of the desk */
+  .ruler {
+    position: absolute;
+    left: 6%;
+    top: 4.2rem;
+    width: clamp(8rem, 15vw, 12rem);
+    transform: rotate(-9deg);
+    pointer-events: none;
+    filter: drop-shadow(2px 4px 3px rgb(30 15 5 / 0.3));
+  }
   .crane {
     margin-bottom: -0.6rem;
     filter: drop-shadow(2px 4px 2px rgb(0 0 0 / 0.2));
   }
   @media (max-width: 45rem) {
-    .desk-items-left {
+    .desk-items-left,
+    .vase,
+    .ruler {
       display: none;
     }
   }

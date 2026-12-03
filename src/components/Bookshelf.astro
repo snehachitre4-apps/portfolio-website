@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { arrangeShelves } from '../lib/projects';
 import BookSpine from './BookSpine.astro';
 import AstronomyBookend from './AstronomyBookend.astro';
+import ShelfDecor from './ShelfDecor.astro';
 
 const entries = await getCollection('projects');
 const projects = entries.map((e) => ({ id: e.id, ...e.data }));
@@ -13,6 +14,11 @@ const heights = [90, 97, 86, 94, 88, 95];
 
 <section class="bookshelf" aria-labelledby="shelf-heading">
   <h2 id="shelf-heading" class="visually-hidden">Projects on the bookshelf</h2>
+  <span class="note" aria-hidden="true">Pick a book off the shelf ↓</span>
+  <div class="peek" data-shelf-peek hidden aria-hidden="true">
+    <strong data-peek-heading></strong>
+    <span data-peek-body></span>
+  </div>
   {
     shelves.map((shelf, i) => (
       <ul class="row" aria-label={`Shelf ${shelf.shelf}`}>
@@ -20,6 +26,7 @@ const heights = [90, 97, 86, 94, 88, 95];
           <BookSpine
             id={p.id}
             title={p.title}
+            pitch={p.pitch}
             status={p.status}
             spineColor={p.spineColor}
             framework={p.framework}
@@ -29,17 +36,89 @@ const heights = [90, 97, 86, 94, 88, 95];
           />
         ))}
         {i === shelves.length - 1 && <AstronomyBookend />}
+        {i === 0 && <ShelfDecor kind="orrery" />}
+        {i === shelves.length - 1 && <ShelfDecor kind="plant" />}
       </ul>
     ))
   }
 </section>
 
+<script>
+  import '../scripts/shelf-peek';
+</script>
+
 <style>
   .bookshelf {
+    position: relative;
     padding: var(--space-3);
     border-radius: var(--radius);
     background: var(--color-wood-dark);
     box-shadow: inset 0 0 0 6px var(--color-wood);
+  }
+  /* Paper note pinned to the shelf top, like the lamp's tag; shows while the shelf is hovered or focused */
+  .note {
+    position: absolute;
+    z-index: 5;
+    top: -0.85rem;
+    right: 1.5rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 3px;
+    background: #fbf7ef;
+    color: #33281f;
+    font: italic 500 0.8rem/1.2 var(--font-heading);
+    white-space: nowrap;
+    box-shadow: 0 3px 6px rgb(30 15 5 / 0.3);
+    transform: rotate(3deg) translateY(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+  .bookshelf:is(:hover, :focus-within):not(.peeking) .note {
+    opacity: 1;
+    transform: rotate(3deg);
+  }
+  /* Upright title card shown beside the hovered or focused book */
+  .peek {
+    position: fixed;
+    z-index: 40;
+    width: max-content;
+    max-width: 15rem;
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    background: #fbf7ef;
+    color: #33281f;
+    box-shadow: 0 8px 18px rgb(30 15 5 / 0.35);
+    pointer-events: none;
+  }
+  .peek[hidden] {
+    display: none;
+  }
+  /* Little pointer toward the book */
+  .peek::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .peek.left::after {
+    left: auto;
+    right: -6px;
+  }
+  .peek strong {
+    font: 700 0.95rem/1.2 var(--font-heading);
+  }
+  .peek span {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: #5a4a3c;
   }
   .row {
     display: flex;

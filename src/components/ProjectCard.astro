@@ -52,8 +52,9 @@ const stack = [shortLabel(p.frontendLabel), p.backendLabel, ...p.databases];
     gap: 0.75rem;
     padding: 1.4rem 1.4rem 1.25rem 1.65rem;
     border-radius: 14px;
-    background: var(--s-panel);
-    border: 1px solid var(--s-line);
+    background: var(--s-card);
+    border: 1px solid var(--s-card-line);
+    box-shadow: var(--s-shadow);
     overflow: hidden;
     transition:
       transform 0.25s var(--ease-out),
@@ -80,8 +81,8 @@ const stack = [shortLabel(p.frontendLabel), p.backendLabel, ...p.databases];
   .card:hover,
   .card.flash {
     transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--c) 60%, var(--s-line));
-    box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+    border-color: color-mix(in srgb, var(--c) 60%, var(--s-card-line));
+    box-shadow: var(--s-shadow-hover);
   }
   .card:hover::after,
   .card.flash::after {
@@ -133,7 +134,7 @@ const stack = [shortLabel(p.frontendLabel), p.backendLabel, ...p.databases];
     white-space: nowrap;
   }
   .pill.next {
-    color: var(--s-bg);
+    color: #12100e;
     background: #e9c46a;
     border-color: #e9c46a;
   }

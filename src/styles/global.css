@@ -8,6 +8,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Keeps section headings clear of the sticky top bar when jumping to #projects or #about */
+  scroll-padding-top: 4rem;
 }
 
 body {
