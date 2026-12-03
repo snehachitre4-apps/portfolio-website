@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DeskSelectionError, arrangeShelves, pickDeskProject, type ShelfProject } from '../../src/lib/projects';
+import { DeskSelectionError, arrangeShelves, neighbors, pickDeskProject, type ShelfProject } from '../../src/lib/projects';
 
 const p = (id: string, shelf: number, order: number, extra: Partial<ShelfProject> = {}): ShelfProject => ({
   id,
@@ -47,5 +47,19 @@ describe('pickDeskProject', () => {
     const projects = [p('b', 1, 2, { onDesk: true }), p('a', 1, 1, { onDesk: true })];
     expect(() => pickDeskProject(projects)).toThrow(DeskSelectionError);
     expect(() => pickDeskProject(projects)).toThrow('found 2: a, b');
+  });
+});
+
+describe('neighbors', () => {
+  const list = [p('c', 2, 1), p('a', 1, 1), p('b', 1, 2)];
+
+  it('returns previous and next in shelf order, wrapping at the ends', () => {
+    expect(neighbors(list, 'b')).toEqual({ prev: list[1], next: list[0] });
+    expect(neighbors(list, 'a')).toEqual({ prev: list[0], next: list[2] });
+  });
+
+  it('returns nothing for an unknown id or a single project', () => {
+    expect(neighbors(list, 'zzz')).toEqual({});
+    expect(neighbors([p('a', 1, 1)], 'a')).toEqual({});
   });
 });

@@ -19,4 +19,4 @@ milestones:
 
 **2D Cut Optimizer.** Lay out cuts on boards as a visual diagram, accounting for blade kerf, to keep offcuts small.
 
-**Wood Movement Estimator.** Estimate seasonal swelling and shrinking for species such as oak, walnut and pine across humidity swings.
+**Wood Movement Estimator (stretch goal).** Later, estimate seasonal swelling and shrinking for species such as oak, walnut and pine across humidity swings.

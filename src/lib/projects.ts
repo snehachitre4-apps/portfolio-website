@@ -47,3 +47,14 @@ export function pickDeskProject<T extends ShelfProject>(projects: readonly T[]):
   if (marked.length === 1) return marked[0];
   return [...projects].sort(byPosition).find((p) => p.status === 'building');
 }
+
+/** Previous and next project in shelf order, wrapping around, for links at the bottom of a project page. */
+export function neighbors<T extends ShelfProject>(projects: readonly T[], id: string): { prev?: T; next?: T } {
+  const ordered = [...projects].sort(byPosition);
+  const i = ordered.findIndex((p) => p.id === id);
+  if (i === -1 || ordered.length < 2) return {};
+  return {
+    prev: ordered[(i - 1 + ordered.length) % ordered.length],
+    next: ordered[(i + 1) % ordered.length],
+  };
+}

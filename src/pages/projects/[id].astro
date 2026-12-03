@@ -1,0 +1,290 @@
+---
+// One page per project, built from src/content/projects/<id>.md.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { neighbors } from '../../lib/projects';
+import { shortLabel, slugToLabel } from '../../lib/labels';
+import { withBase } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+const all = (await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }));
+const { prev, next } = neighbors(all, entry.id);
+const base = import.meta.env.BASE_URL;
+const status = p.onDesk && p.status === 'planned' ? 'Up next' : { planned: 'Planned', building: 'Building', done: 'Done' }[p.status];
+const stack = [
+  { label: 'Frontend', value: p.frontendLabel },
+  { label: 'Backend', value: p.backendLabel },
+  { label: 'Data', value: p.databases.join(', ') },
+];
+---
+
+<BaseLayout title={p.title} description={p.pitch}>
+  <div class="page" style={`--c: ${p.spineColor}`}>
+    <div class="wrap">
+      <nav class="back" aria-label="Breadcrumb">
+        <a href={withBase(base)}>← Back to the study room</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase(base, '#projects')}>All projects</a>
+      </nav>
+
+      <header class="hero">
+        <p class="eyebrow"><span class="pill">{status}</span> {shortLabel(p.frontendLabel)} + {shortLabel(p.backendLabel)}</p>
+        <h1>{p.title}</h1>
+        <p class="pitch">{p.pitch}</p>
+        <ul class="topics" aria-label="Topics">
+          {p.topics.map((t) => <li>{slugToLabel(t)}</li>)}
+        </ul>
+      </header>
+
+      <div class="body">
+        <section class="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">What it does</h2>
+          <div class="prose"><Content /></div>
+        </section>
+
+        <aside class="side">
+          <section aria-labelledby="stack-heading">
+            <h2 id="stack-heading">Stack</h2>
+            <dl class="stack">
+              {stack.map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
+            </dl>
+          </section>
+          <section aria-labelledby="milestones-heading">
+            <h2 id="milestones-heading">Milestones</h2>
+            <ol class="milestones">
+              {p.milestones.map((m) => (
+                <li class:list={{ done: m.done }}>
+                  {m.label}
+                  {m.done && <span class="visually-hidden"> (done)</span>}
+                </li>
+              ))}
+            </ol>
+          </section>
+          <p class="links">
+            {p.repoUrl && <a href={p.repoUrl}>View code</a>}
+            {p.demoUrl && <a href={p.demoUrl}>Live demo</a>}
+            {!p.repoUrl && !p.demoUrl && <span>Code and demo links coming soon</span>}
+          </p>
+        </aside>
+      </div>
+
+      {
+        prev && next && (
+          <nav class="pager" aria-label="More projects">
+            <a href={withBase(base, `projects/${prev.id}/`)}><small>Previous</small>{prev.title}</a>
+            <a href={withBase(base, `projects/${next.id}/`)} class="next"><small>Next</small>{next.title}</a>
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    min-height: 100vh;
+    background:
+      radial-gradient(60rem 22rem at 10% 0%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%),
+      var(--s-bg);
+    color: var(--s-fg);
+    color-scheme: dark;
+  }
+  .wrap {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--space-4) max(1rem, env(safe-area-inset-left, 0px)) var(--space-5);
+  }
+  a {
+    color: var(--s-fg);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--s-focus);
+    outline-offset: 3px;
+  }
+  .back {
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--s-muted);
+  }
+  .back a {
+    color: var(--s-muted);
+    text-decoration: none;
+  }
+  .back a:hover {
+    color: var(--s-fg);
+  }
+  .hero {
+    padding: clamp(2.5rem, 8vw, 4.5rem) 0 var(--space-5);
+    border-left: 5px solid var(--c);
+    padding-left: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--s-muted);
+  }
+  .pill {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: #e9c46a;
+    color: var(--s-bg);
+  }
+  h1 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-body);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .pitch {
+    max-width: 55ch;
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lg);
+    color: var(--s-muted);
+  }
+  .topics,
+  .milestones {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .topics li {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--s-line);
+    border-radius: 999px;
+    color: var(--s-muted);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--s-accent);
+  }
+  .prose :global(p) {
+    margin: 0 0 var(--space-3);
+    line-height: 1.7;
+    color: var(--s-muted);
+  }
+  .prose :global(strong) {
+    color: var(--s-fg);
+  }
+  .side {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-4);
+    border: 1px solid var(--s-line);
+    border-radius: 14px;
+    background: var(--s-panel);
+  }
+  .stack {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .stack div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .stack dt {
+    color: var(--s-muted);
+  }
+  .stack dd {
+    margin: 0;
+  }
+  .milestones {
+    display: grid;
+    gap: var(--space-2);
+    counter-reset: m;
+    font-size: var(--text-sm);
+  }
+  .milestones li {
+    counter-increment: m;
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+  }
+  .milestones li::before {
+    content: counter(m);
+    color: var(--c);
+    filter: brightness(1.6);
+    font-weight: 700;
+  }
+  .milestones li.done {
+    color: var(--s-muted);
+    text-decoration: line-through;
+  }
+  .links {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--s-muted);
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--s-line);
+  }
+  .pager a {
+    display: grid;
+    gap: 0.2rem;
+    padding: var(--space-3);
+    border: 1px solid var(--s-line);
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .pager a:hover {
+    border-color: var(--s-line-strong);
+  }
+  .pager small {
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--s-muted);
+  }
+  .pager .next {
+    text-align: right;
+  }
+  @media (max-width: 45rem) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
