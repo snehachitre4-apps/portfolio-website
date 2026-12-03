@@ -62,8 +62,9 @@ const groups = [
 </script>
 
 <style>
+  /* Like the project pages: the index is one paper sheet lying on the desk. */
   .projects {
-    background: var(--s-bg);
+    background: var(--s-desk);
     color: var(--s-fg);
     padding-block: clamp(3rem, 8vw, 4.5rem) 3rem;
     transition:
@@ -73,7 +74,17 @@ const groups = [
   .wrap {
     max-width: 70rem;
     margin: 0 auto;
-    padding-inline: max(1rem, env(safe-area-inset-left, 0px));
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem);
+    background: var(--s-panel);
+    border: 1px solid var(--s-line);
+    border-top: 4px solid var(--s-line-strong);
+    border-radius: 6px;
+    box-shadow: var(--s-shadow);
+  }
+  @media (max-width: 40rem) {
+    .projects {
+      padding-inline: 0.5rem;
+    }
   }
   .eyebrow {
     margin: 0 0 0.6rem;

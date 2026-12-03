@@ -57,6 +57,7 @@
   --s-bg: #f4f1ea;
   --s-panel: #fbf9f4;
   --s-panel-raised: #ebe7de;
+  --s-desk: #d9e0e5; /* wainscot slate: the surface the paper sheets lie on */
   --s-line: #dcd6ca;
   --s-line-strong: #c3bcae;
   --s-fg: #1f2328;
@@ -108,6 +109,8 @@
     --s-bg: #111417;
     --s-panel: #191d21;
     --s-panel-raised: #21262b;
+  --s-desk: #1b2229;
+    --s-desk: #1b2229;
     --s-line: #2a3036;
     --s-line-strong: #3f474f;
     --s-fg: #e8e6e1;
