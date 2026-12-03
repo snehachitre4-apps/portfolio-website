@@ -58,3 +58,15 @@ export function neighbors<T extends ShelfProject>(projects: readonly T[], id: st
     next: ordered[(i + 1) % ordered.length],
   };
 }
+
+const STATUS_RANK = { building: 0, planned: 1, done: 2 } as const;
+
+/**
+ * Order for the projects index: the project on the desk ("up next") first, then
+ * work in progress, then planned, then finished; shelf order within each group.
+ */
+export function indexOrder<T extends ShelfProject>(projects: readonly T[]): T[] {
+  return [...projects].sort(
+    (a, b) => Number(b.onDesk) - Number(a.onDesk) || STATUS_RANK[a.status] - STATUS_RANK[b.status] || byPosition(a, b),
+  );
+}

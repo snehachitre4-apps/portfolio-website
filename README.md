@@ -17,7 +17,7 @@ A plain list of repos says little about how someone thinks. This site presents e
 | Framework | [Astro](https://astro.build) 7, static output, no backend |
 | Language | TypeScript (strict) |
 | Styling | Plain CSS with design tokens, CSS 3D for the 2.5D room |
-| Fonts | Fraunces and Inter via Fontsource (self-hosted) |
+| Fonts | Source Serif 4 and Source Sans 3 via Fontsource (self-hosted) |
 | Tests | Vitest (unit), Playwright (end-to-end smoke tests) |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 

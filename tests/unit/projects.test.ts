@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DeskSelectionError, arrangeShelves, neighbors, pickDeskProject, type ShelfProject } from '../../src/lib/projects';
+import { DeskSelectionError, arrangeShelves, indexOrder, neighbors, pickDeskProject, type ShelfProject } from '../../src/lib/projects';
 
 const p = (id: string, shelf: number, order: number, extra: Partial<ShelfProject> = {}): ShelfProject => ({
   id,
@@ -61,5 +61,24 @@ describe('neighbors', () => {
   it('returns nothing for an unknown id or a single project', () => {
     expect(neighbors(list, 'zzz')).toEqual({});
     expect(neighbors([p('a', 1, 1)], 'a')).toEqual({});
+  });
+});
+
+describe('indexOrder', () => {
+  it('puts the desk project first, then building, planned and done, each in shelf order', () => {
+    const list = indexOrder([
+      p('done', 1, 1, { status: 'done' }),
+      p('planned-b', 2, 1),
+      p('planned-a', 1, 2),
+      p('building', 2, 2, { status: 'building' }),
+      p('desk', 2, 3, { onDesk: true }),
+    ]);
+    expect(list.map((x) => x.id)).toEqual(['desk', 'building', 'planned-a', 'planned-b', 'done']);
+  });
+
+  it('does not change the input array', () => {
+    const input = [p('b', 1, 2), p('a', 1, 1, { onDesk: true })];
+    indexOrder(input);
+    expect(input.map((x) => x.id)).toEqual(['b', 'a']);
   });
 });

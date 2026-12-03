@@ -1,5 +1,5 @@
 // Clicking a book on the shelf opens its notebook on the desk and scrolls there.
-// The notebook's highlighted "See project card" link and the "See all projects" cue lead deeper.
+// The notebook's highlighted "See it in the project list" link and the "See all projects" cue lead deeper.
 const notebooks = [...document.querySelectorAll<HTMLElement>('[data-notebook]')];
 const spines = [...document.querySelectorAll<HTMLButtonElement>('[data-project-id]')];
 const cue = document.querySelector<HTMLElement>('[data-cue]');

@@ -17,8 +17,8 @@ test('clicking a book opens its notebook on the desk', async ({ page }) => {
   await expect(page.locator('[data-notebook]:visible')).toHaveCount(1);
   await expect(page.locator('[data-project-id="kata-and-stillness"]')).toHaveAttribute('aria-pressed', 'true');
 
-  // The highlighted link in the notebook leads to the project's card
-  await notebook.getByRole('link', { name: 'See project card' }).click();
+  // The highlighted link in the notebook leads to the project's row in the list
+  await notebook.getByRole('link', { name: 'See it in the project list' }).click();
   await expect(page.locator('#project-kata-and-stillness')).toBeFocused();
 });
 
