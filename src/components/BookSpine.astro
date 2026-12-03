@@ -1,10 +1,12 @@
 ---
-// One project as a book spine. Clicking it puts the project on the desk and jumps to its card (src/scripts/desk-swap.ts).
+// One project as a book spine. Clicking it opens the project in the desk notebook and scrolls there (src/scripts/desk-swap.ts).
+// Hovering or focusing it shows the title upright in a card beside the book (src/scripts/shelf-peek.ts).
 import { readableTextColor } from '../lib/color';
 
 interface Props {
   id: string;
   title: string;
+  pitch: string;
   status: 'planned' | 'building' | 'done';
   spineColor: string;
   framework: string;
@@ -13,7 +15,7 @@ interface Props {
   height: number;
 }
 
-const { id, title, status, spineColor, framework, backend, topics, height } = Astro.props;
+const { id, title, pitch, status, spineColor, framework, backend, topics, height } = Astro.props;
 const ink = readableTextColor(spineColor);
 ---
 
@@ -26,6 +28,8 @@ const ink = readableTextColor(spineColor);
     data-framework={framework}
     data-backend={backend}
     data-topics={topics.join(' ')}
+    data-peek-title={title}
+    data-peek-text={pitch}
     aria-label={`${title}, ${status}. Show project`}
     aria-pressed="false"
   >
@@ -85,7 +89,24 @@ const ink = readableTextColor(spineColor);
       transform: none;
     }
   }
+  /* Evening: the hovered or focused book brightens and its title glows (all scaled by --night, so daylight is unchanged) */
+  .spine:hover,
+  .spine:focus-visible {
+    filter: brightness(calc(var(--shelf-dim) + var(--night) * 0.25));
+  }
+  /* Warm cream lettering with a thin dark edge stays readable on every spine color */
+  .spine:hover .title,
+  .spine:focus-visible .title {
+    color: color-mix(in srgb, var(--spine-ink), #fff6e0 calc(var(--night) * 100%));
+    text-shadow:
+      0 0 calc(var(--night) * 2px) rgb(20 10 0 / calc(var(--night) * 0.95)),
+      0 0 calc(var(--night) * 3px) rgb(20 10 0 / calc(var(--night) * 0.8)),
+      0 0 calc(var(--night) * 12px) rgb(255 205 130 / calc(var(--night) * 0.9));
+  }
   .title {
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      text-shadow var(--duration-fast) var(--ease-out);
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     font-family: var(--font-heading);

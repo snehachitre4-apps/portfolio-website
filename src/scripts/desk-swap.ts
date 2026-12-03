@@ -1,9 +1,19 @@
-// Clicking a book on the shelf puts its notebook on the desk, then jumps to its card.
+// Clicking a book on the shelf opens its notebook on the desk and scrolls there.
+// The notebook's highlighted "See project card" link and the "See all projects" cue lead deeper.
 const notebooks = [...document.querySelectorAll<HTMLElement>('[data-notebook]')];
 const spines = [...document.querySelectorAll<HTMLButtonElement>('[data-project-id]')];
+const cue = document.querySelector<HTMLElement>('[data-cue]');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function markSpine(id: string | undefined): void {
   spines.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.projectId === id)));
+}
+
+function popCue(): void {
+  if (!cue) return;
+  cue.classList.remove('pop');
+  void cue.offsetWidth; // restart the animation
+  cue.classList.add('pop');
 }
 
 markSpine(notebooks.find((n) => !n.hidden)?.dataset.notebook);
@@ -15,7 +25,8 @@ spines.forEach((spine) => {
     if (!next) return;
     notebooks.forEach((n) => (n.hidden = n !== next));
     markSpine(id);
-    // Main action: go to the project's card (handled in project-filters.ts).
-    document.dispatchEvent(new CustomEvent('project:show', { detail: id }));
+    next.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+    next.focus({ preventScroll: true });
+    popCue();
   });
 });

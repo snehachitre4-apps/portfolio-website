@@ -1,5 +1,5 @@
 ---
-// Home: the study room first, then the sleek projects section.
+// Home: the study room first, then the sleek projects and About sections.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Room from '../components/Room.astro';
@@ -8,6 +8,9 @@ import Bookshelf from '../components/Bookshelf.astro';
 import OpenNotebook from '../components/OpenNotebook.astro';
 import DeskItems from '../components/DeskItems.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
+import DeskLamp from '../components/DeskLamp.astro';
+import Painting from '../components/Painting.astro';
+import AboutSection from '../components/AboutSection.astro';
 import { pickDeskProject } from '../lib/projects';
 import { shortLabel } from '../lib/labels';
 import { site } from '../data/site';
@@ -22,7 +25,11 @@ const desk = pickDeskProject(projects);
       <h1>{site.name}</h1>
       <p class="tagline">{site.tagline}</p>
     </Fragment>
-    <RoomWindow slot="window" />
+    <Fragment slot="window">
+      <Painting />
+      <RoomWindow />
+    </Fragment>
+    <DeskLamp slot="lamp" />
     <Bookshelf slot="shelf" />
     <Fragment slot="desk">
       <DeskItems />
@@ -44,8 +51,14 @@ const desk = pickDeskProject(projects);
       }
     </Fragment>
   </Room>
-  <p class="cue"><a href="#projects">See all projects</a></p>
+  <p class="cue" data-cue>
+    <a href="#projects">
+      See all projects
+      <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
+    </a>
+  </p>
   <ProjectsSection />
+  <AboutSection />
 </BaseLayout>
 
 <script>
@@ -59,19 +72,79 @@ const desk = pickDeskProject(projects);
   }
   .cue {
     margin: 0;
-    padding: var(--space-3) 0;
+    padding: var(--space-4) 0 var(--space-3);
     text-align: center;
     background: var(--s-bg);
+    transition: background-color var(--duration-slow) var(--ease-out);
   }
+  /* A pill with a gently bouncing arrow: there is more below */
   .cue a {
-    color: var(--s-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--s-line-strong);
+    border-radius: 999px;
+    color: var(--s-fg);
     font-size: var(--text-sm);
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
   }
   .cue a:hover {
-    color: var(--s-fg);
+    border-color: var(--s-accent);
+    background: color-mix(in srgb, var(--s-accent) 10%, transparent);
+  }
+  .cue a:focus-visible {
+    outline: 2px solid var(--s-focus);
+    outline-offset: 3px;
+  }
+  .arrow {
+    width: 1rem;
+    fill: none;
+    stroke: var(--s-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(-2px);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+  /* After a book opens on the desk, the cue pops once to invite a deeper dive */
+  .cue.pop a {
+    animation: pop 0.6s 0.5s var(--ease-out) both;
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.12);
+      border-color: var(--s-accent);
+    }
+    70% {
+      transform: scale(0.97);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrow,
+    .cue.pop a {
+      animation: none;
+    }
   }
   .tagline {
     color: var(--color-ink-muted);
