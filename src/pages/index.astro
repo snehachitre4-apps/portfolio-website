@@ -11,12 +11,15 @@ import ProjectsSection from '../components/ProjectsSection.astro';
 import DeskLamp from '../components/DeskLamp.astro';
 import Painting from '../components/Painting.astro';
 import AboutSection from '../components/AboutSection.astro';
-import { pickDeskProject } from '../lib/projects';
+import { arrangeShelves, pickDeskProject } from '../lib/projects';
 import { shortLabel } from '../lib/labels';
 import { site } from '../data/site';
 
 const projects = (await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }));
 const desk = pickDeskProject(projects);
+// Tiny spines for the "See all projects" button, in shelf order and the real spine colors
+const spines = arrangeShelves(projects).flatMap((shelf) => shelf.projects);
+const spineHeights = [16, 20, 14, 18, 21, 15, 17];
 ---
 
 <BaseLayout>
@@ -53,6 +56,9 @@ const desk = pickDeskProject(projects);
   </Room>
   <p class="cue" data-cue>
     <a href="#projects">
+      <span class="mini" aria-hidden="true">
+        {spines.map((p, i) => <i style={`background: ${p.spineColor}; height: ${spineHeights[i % spineHeights.length]}px`} />)}
+      </span>
       See all projects
       <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
     </a>
@@ -70,25 +76,35 @@ const desk = pickDeskProject(projects);
     font-size: var(--text-xl);
     margin: 0;
   }
+  /* The cue overlaps the bottom of the room and fades the floor into the desk surface below,
+     so there is no hard band between the room and the project index. */
   .cue {
-    margin: 0;
-    padding: var(--space-4) 0 var(--space-3);
+    --fade: 4.5rem;
+    position: relative;
+    z-index: 1;
+    margin: calc(var(--fade) * -1) 0 0;
+    padding: calc(var(--fade) + var(--space-3)) 0 var(--space-3);
     text-align: center;
-    background: var(--s-bg);
-    transition: background-color var(--duration-slow) var(--ease-out);
+    background: linear-gradient(to bottom, transparent, var(--s-desk) var(--fade));
+    pointer-events: none;
   }
-  /* A pill with a gently bouncing arrow: there is more below */
+  .cue a {
+    pointer-events: auto;
+  }
+  /* A pill with a tiny bookshelf and a gently bouncing arrow: there is more below */
   .cue a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 1.1rem;
-    border: 1px solid var(--s-line-strong);
+    gap: 0.75rem;
+    padding: 0.7rem 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--s-accent) 45%, var(--s-line-strong));
     border-radius: 999px;
+    background: var(--s-sheet);
+    box-shadow: 0 1px 2px rgb(31 35 40 / 0.08), 0 4px 12px rgb(31 35 40 / 0.1);
     color: var(--s-fg);
-    font-size: var(--text-sm);
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     text-decoration: none;
     transition:
@@ -97,14 +113,25 @@ const desk = pickDeskProject(projects);
   }
   .cue a:hover {
     border-color: var(--s-accent);
-    background: color-mix(in srgb, var(--s-accent) 10%, transparent);
+    background: color-mix(in srgb, var(--s-accent) 10%, var(--s-sheet));
+  }
+  .mini {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 1.3rem;
+  }
+  .mini i {
+    display: block;
+    width: 5px;
+    border-radius: 1px;
   }
   .cue a:focus-visible {
     outline: 2px solid var(--s-focus);
     outline-offset: 3px;
   }
   .arrow {
-    width: 1rem;
+    width: 1.1rem;
     fill: none;
     stroke: var(--s-accent);
     stroke-width: 2;
