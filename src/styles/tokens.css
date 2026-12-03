@@ -58,10 +58,12 @@
   --s-panel: #fbf9f4;
   --s-panel-raised: #ebe7de;
   --s-desk: #d9e0e5; /* wainscot slate: the surface the paper sheets lie on */
-  --s-line: #dcd6ca;
+  --s-sheet: #fbf9f4; /* the paper sheet itself */
+  --s-line: #d2cbbd;
   --s-line-strong: #c3bcae;
   --s-fg: #1f2328;
   --s-muted: #5b6168;
+  --s-body: #3a4047; /* long-form paragraphs: darker than muted for easy reading */
   --s-accent: #2f5d7c; /* ink blue, 6.2:1 on linen; only for active states and key highlights */
   --s-focus: #1f5fa8;
   /* Cards and the About facts box: white with a warm border and soft shadow by day */
@@ -109,16 +111,17 @@
     --s-bg: #111417;
     --s-panel: #191d21;
     --s-panel-raised: #21262b;
-  --s-desk: #1b2229;
-    --s-desk: #1b2229;
-    --s-line: #2a3036;
+    --s-desk: #18232e;
+    --s-sheet: #262c32;
+    --s-line: #343b42;
     --s-line-strong: #3f474f;
     --s-fg: #e8e6e1;
     --s-muted: #9aa1a8;
+    --s-body: #c9ccd0;
     --s-accent: #8fb6d1;
     --s-focus: #8fc1ff;
     --s-card: #191d21;
-    --s-card-line: #2a3036;
+    --s-card-line: #343b42;
     --s-shadow: none;
     --s-shadow-hover: 0 18px 40px rgb(0 0 0 / 0.35);
     color-scheme: dark;
@@ -139,14 +142,17 @@
   --s-bg: #111417;
   --s-panel: #191d21;
   --s-panel-raised: #21262b;
-  --s-line: #2a3036;
+  --s-desk: #18232e;
+  --s-sheet: #262c32;
+  --s-line: #343b42;
   --s-line-strong: #3f474f;
   --s-fg: #e8e6e1;
   --s-muted: #9aa1a8;
+  --s-body: #c9ccd0;
   --s-accent: #8fb6d1;
   --s-focus: #8fc1ff;
   --s-card: #191d21;
-  --s-card-line: #2a3036;
+  --s-card-line: #343b42;
   --s-shadow: none;
   --s-shadow-hover: 0 18px 40px rgb(0 0 0 / 0.35);
   color-scheme: dark;
