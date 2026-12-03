@@ -64,7 +64,7 @@ function showCard(id: string): void {
   window.setTimeout(() => card.classList.remove('flash'), 1600);
 }
 
-// Links to a card (from the desk notebook) and book clicks (via desk-swap.ts) both land here.
+// Links to a card (e.g. the desk notebook's "See project card") land here; so does a project:show event.
 document.addEventListener('click', (event) => {
   const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#project-"]');
   if (!link) return;

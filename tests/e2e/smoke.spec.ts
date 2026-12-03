@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+
+// Quick end-to-end checks of the main journeys. Unit tests cover the logic in src/lib.
+
+test('home shows the room with seven books and the projects grid', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("Sneha's Workstation");
+  await expect(page.locator('[data-project-id]')).toHaveCount(7);
+  await expect(page.locator('.card')).toHaveCount(7);
+});
+
+test('clicking a book opens its notebook on the desk', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-project-id="kata-and-stillness"]').click();
+  const notebook = page.locator('[data-notebook="kata-and-stillness"]');
+  await expect(notebook).toBeVisible();
+  await expect(page.locator('[data-notebook]:visible')).toHaveCount(1);
+  await expect(page.locator('[data-project-id="kata-and-stillness"]')).toHaveAttribute('aria-pressed', 'true');
+
+  // The highlighted link in the notebook leads to the project's card
+  await notebook.getByRole('link', { name: 'See project card' }).click();
+  await expect(page.locator('#project-kata-and-stillness')).toBeFocused();
+});
+
+test('filters narrow the grid and can be cleared', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.chip[data-group="backends"][data-value="python"]').click();
+  await expect(page.locator('.card:visible')).toHaveCount(1);
+  await expect(page.locator('[data-count]')).toContainText('1');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.locator('.card:visible')).toHaveCount(7);
+});
+
+test('the lamp switches between day and evening and remembers it', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Turn on the lamp' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'evening');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'evening');
+  await expect(page.getByRole('button', { name: 'Evening. Switch to day' })).toBeVisible();
+});
+
+test('a project page has its details and a way back', async ({ page }) => {
+  await page.goto('/projects/sun-and-soil-planner/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sun & Soil Planner');
+  await expect(page.getByRole('navigation', { name: 'More projects' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link').first().click();
+  await expect(page.locator('[data-project-id]')).toHaveCount(7);
+});
+
+test('unknown pages show the friendly 404', async ({ page }) => {
+  const response = await page.goto('/no-such-page/');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page fell behind the bookshelf.');
+});
+
+test('nothing scrolls sideways on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ['/', '/projects/socratic-dialectic/']) {
+    await page.goto(path);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(320);
+  }
+});

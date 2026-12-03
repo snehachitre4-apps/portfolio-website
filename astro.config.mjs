@@ -6,9 +6,9 @@ export default defineConfig({
   // Public URL of the deployed site (used for canonical URLs).
   site: 'https://snehachitre4-apps.github.io',
 
-  // If the GitHub repo is NOT named snehachitre4-apps.github.io, the site is
-  // served from a sub-path. Set base to '/<repo-name>' at deploy time.
-  // base: '/portfolio-website',
+  // GitHub Pages serves this repo from a sub-path (/portfolio-website/).
+  // The deploy workflow sets BASE_PATH; locally the site runs at /.
+  base: process.env.BASE_PATH || '/',
 
   server: { port: 4321 },
 });

@@ -53,16 +53,21 @@
 
   color-scheme: light;
 
-  /* Sleek sections below the room (dark in both themes) */
-  --s-bg: #12100e;
-  --s-panel: #1b1815;
-  --s-panel-raised: #25201c;
-  --s-line: #2d2723;
-  --s-line-strong: #4a4038;
-  --s-fg: #efe7dc;
-  --s-muted: #a89a8a;
-  --s-accent: #e0875f;
-  --s-focus: #8fc1ff;
+  /* Sleek sections below the room: warm cream by day, near-black in the evening (values below) */
+  --s-bg: #f6f0e6;
+  --s-panel: #fffaf2;
+  --s-panel-raised: #efe5d4;
+  --s-line: #e2d6c3;
+  --s-line-strong: #c9b79c;
+  --s-fg: #2a211a;
+  --s-muted: #6b5a4b;
+  --s-accent: #a8472f; /* 5.1:1 on the cream background */
+  --s-focus: #1f5fa8;
+  /* Cards and the About facts box: white with a warm border and soft shadow by day */
+  --s-card: #ffffff;
+  --s-card-line: #d6c4a6;
+  --s-shadow: 0 1px 2px rgb(74 52 30 / 0.08), 0 6px 18px rgb(74 52 30 / 0.1);
+  --s-shadow-hover: 0 18px 36px rgb(74 52 30 / 0.18);
 
   /* Type */
   --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -99,6 +104,19 @@
     --color-lamp-glow: rgb(255 196 110 / 0.35);
     --shelf-dim: 0.9;
     --night: 1;
+    --s-bg: #12100e;
+    --s-panel: #1b1815;
+    --s-panel-raised: #25201c;
+    --s-line: #2d2723;
+    --s-line-strong: #4a4038;
+    --s-fg: #efe7dc;
+    --s-muted: #a89a8a;
+    --s-accent: #e0875f;
+    --s-focus: #8fc1ff;
+    --s-card: #1b1815;
+    --s-card-line: #2d2723;
+    --s-shadow: none;
+    --s-shadow-hover: 0 18px 40px rgb(0 0 0 / 0.35);
     color-scheme: dark;
   }
 }
@@ -114,5 +132,18 @@
   --color-lamp-glow: rgb(255 196 110 / 0.35);
   --shelf-dim: 0.9;
   --night: 1;
+  --s-bg: #12100e;
+  --s-panel: #1b1815;
+  --s-panel-raised: #25201c;
+  --s-line: #2d2723;
+  --s-line-strong: #4a4038;
+  --s-fg: #efe7dc;
+  --s-muted: #a89a8a;
+  --s-accent: #e0875f;
+  --s-focus: #8fc1ff;
+  --s-card: #1b1815;
+  --s-card-line: #2d2723;
+  --s-shadow: none;
+  --s-shadow-hover: 0 18px 40px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }

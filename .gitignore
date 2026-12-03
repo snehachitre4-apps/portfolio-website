@@ -56,6 +56,6 @@ yarn-error.log*
 tmp/
 temp/
 
-# Test output (Playwright, added in a later checkpoint)
+# Playwright test output
 test-results/
 playwright-report/
