@@ -1,5 +1,5 @@
 ---
-// Sleek projects section below the room: filter chips and a card grid.
+// Projects section below the room: a numbered chapter index, with a sticky filter index beside it on wide screens.
 import { getCollection } from 'astro:content';
 import { arrangeShelves } from '../lib/projects';
 import { buildFilterOptions } from '../lib/filters';
@@ -24,29 +24,35 @@ const groups = [
       I love: painting, astronomy, woodworking, gardening and more.
     </p>
 
-    <div class="filters" data-filters>
-      {
-        groups.map((g) => (
-          <div class="group" role="group" aria-label={`Filter by ${g.label.toLowerCase()}`}>
-            <span class="group-label" aria-hidden="true">{g.label}</span>
-            <div class="chips">
-              {g.values.map((v) => (
-                <button type="button" class="chip" aria-pressed="false" data-group={g.key} data-value={v}>
-                  {g.name(v)}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))
-      }
-      <button type="button" class="clear" data-clear hidden>Clear filters</button>
-    </div>
+    <div class="layout">
+      <aside class="index" aria-label="Filter projects">
+        <div class="filters" data-filters>
+          {
+            groups.map((g) => (
+              <div class="group" role="group" aria-label={`Filter by ${g.label.toLowerCase()}`}>
+                <span class="group-label" aria-hidden="true">{g.label}</span>
+                <div class="chips">
+                  {g.values.map((v) => (
+                    <button type="button" class="chip" aria-pressed="false" data-group={g.key} data-value={v}>
+                      {g.name(v)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+          <button type="button" class="clear" data-clear hidden>Clear filters</button>
+        </div>
+        <p class="count" role="status" data-count>Showing all {projects.length} projects</p>
+      </aside>
 
-    <p class="count" role="status" data-count>Showing all {projects.length} projects</p>
-    <ul class="grid" role="list">
-      {projects.map((p) => <ProjectCard {...p} />)}
-    </ul>
-    <p class="empty" data-empty hidden>No projects match those filters yet.</p>
+      <div class="list-wrap">
+        <ol class="grid" role="list">
+          {projects.map((p, i) => <ProjectCard {...p} number={i + 1} />)}
+        </ol>
+        <p class="empty" data-empty hidden>No projects match those filters yet.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -95,16 +101,28 @@ const groups = [
     margin: 0 0 1.75rem;
     color: var(--s-muted);
   }
+  /* Filters stacked in a narrow index column that stays in view while the list scrolls */
+  .layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .index {
+    position: sticky;
+    top: 4.5rem;
+    padding-top: 1.35rem;
+  }
   .filters {
     display: grid;
-    gap: 0.6rem;
+    gap: 1.1rem;
     margin-bottom: 1rem;
   }
   .group {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.45rem;
+    gap: 0.5rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--s-line);
   }
   .chips {
     display: flex;
@@ -119,8 +137,8 @@ const groups = [
   }
   .chip,
   .clear {
-    font: 500 0.8rem/1 var(--font-body);
-    padding: 0.5rem 0.85rem;
+    font: 500 0.78rem/1 var(--font-body);
+    padding: 0.4rem 0.7rem;
     border-radius: 999px;
     border: 1px solid var(--s-line);
     background: transparent;
@@ -159,9 +177,6 @@ const groups = [
     color: var(--s-muted);
   }
   .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 0.9rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -169,6 +184,26 @@ const groups = [
   .empty {
     color: var(--s-muted);
     padding-block: 2rem;
+  }
+  /* Narrower screens: filters sit above the list as rows, and nothing is sticky */
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .index {
+      position: static;
+      padding-top: 0;
+    }
+    .group {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      align-items: baseline;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .filters {
+      gap: 0.6rem;
+    }
   }
   @media (max-width: 40rem) {
     .group {

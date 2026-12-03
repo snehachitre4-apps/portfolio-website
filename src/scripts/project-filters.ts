@@ -1,4 +1,4 @@
-// Filter chips for the projects grid, and jumping to a project's card.
+// Filter chips for the projects index, and jumping to a project's row.
 import { EMPTY_FILTERS, filterProjects, isEmptyFilter, toggleValue, type FilterState } from '../lib/filters';
 
 type GroupKey = keyof FilterState;

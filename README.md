@@ -2,7 +2,7 @@
 
 *Full-stack projects, grown from the things I love.*
 
-My portfolio site, built as a cozy study room. The bookshelf holds my seven portfolio projects. Click a book to open it in the notebook on the desk, turn on the desk lamp for the evening look, then scroll down for the full project grid, filters and a page per project.
+My portfolio site, built as a cozy study room. The bookshelf holds my seven portfolio projects. Click a book to open it in the notebook on the desk, turn on the desk lamp for the evening look, then scroll down for a numbered index of every project, with filters and a page per project.
 
 **Live site:** https://snehachitre4-apps.github.io/portfolio-website/
 
