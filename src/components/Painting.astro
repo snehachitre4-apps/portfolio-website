@@ -1,0 +1,30 @@
+---
+// A small framed acrylic-style painting (drawn; may be swapped for a photo of Sneha's real painting).
+---
+
+<figure class="painting" aria-hidden="true">
+  <div class="canvas"></div>
+</figure>
+
+<style>
+  .painting {
+    width: clamp(7rem, 12vw, 9.5rem);
+    aspect-ratio: 5 / 4;
+    flex: none;
+    margin: clamp(1rem, 3vw, 2.5rem) 0 0;
+    padding: 0.6rem;
+    background: linear-gradient(135deg, #d8b23c, #b38a1f);
+    box-shadow:
+      inset 0 0 0 2px rgb(255 255 255 / 0.2),
+      0 8px 14px rgb(40 22 10 / 0.3);
+    transform: rotate(-1.5deg);
+  }
+  .canvas {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 70% 30%, #f3c25a 0 14%, transparent 15%),
+      linear-gradient(160deg, #e98f5b, #b5523b 45%, #4a4e8c 46%, #2d3466);
+    box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.15);
+  }
+</style>
