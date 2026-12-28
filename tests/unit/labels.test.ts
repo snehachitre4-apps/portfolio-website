@@ -4,6 +4,7 @@ import { backendName, frameworkName, shortLabel, slugToLabel } from '../../src/l
 describe('labels', () => {
   it('names known frameworks and backends', () => {
     expect(frameworkName('nextjs')).toBe('Next.js');
+    expect(frameworkName('react')).toBe('React');
     expect(frameworkName('web-components')).toBe('Web Components');
     expect(backendName('dotnet')).toBe('.NET');
     expect(backendName('node')).toBe('Node.js');
@@ -12,6 +13,7 @@ describe('labels', () => {
   it('falls back to a readable label for unknown values', () => {
     expect(frameworkName('qwik')).toBe('Qwik');
     expect(slugToLabel('early-childhood')).toBe('Early childhood');
+    expect(slugToLabel('ai-agents')).toBe('AI agents');
     expect(slugToLabel('')).toBe('');
   });
 

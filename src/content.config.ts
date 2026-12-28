@@ -5,7 +5,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** Frontend frameworks used for the shelf's framework filter. */
-export const FRAMEWORKS = ['nextjs', 'angular', 'vue', 'svelte', 'solid', 'astro', 'web-components'] as const;
+export const FRAMEWORKS = ['nextjs', 'angular', 'vue', 'svelte', 'react', 'solid', 'astro', 'web-components'] as const;
 
 /** Backend languages/runtimes used for the backend filter. The exact framework goes in backendLabel. Chip names live in src/lib/labels.ts. */
 export const BACKENDS = ['node', 'python', 'java', 'dotnet'] as const;
@@ -24,6 +24,8 @@ export const TOPICS = [
   'meditation',
   'early-childhood',
   'philosophy',
+  'ai-agents',
+  'games',
 ] as const;
 
 export const STATUSES = ['planned', 'building', 'done'] as const;

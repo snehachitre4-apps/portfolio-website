@@ -17,7 +17,7 @@ describe('color helpers', () => {
   });
 
   it('reaches at least 4.5:1 for every seed spine color', () => {
-    for (const c of ['#b5523b', '#c9a227', '#7a5230', '#4e6f31', '#8c2f39', '#356c77', '#4a4e8c']) {
+    for (const c of ['#b5523b', '#c9a227', '#7a5230', '#4e6f31', '#8c2f39', '#356c77', '#4a4e8c', '#454c54']) {
       expect(contrastRatio(c, readableTextColor(c))).toBeGreaterThanOrEqual(4.5);
     }
   });

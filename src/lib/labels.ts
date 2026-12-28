@@ -5,6 +5,7 @@ const FRAMEWORK_NAMES: Record<string, string> = {
   angular: 'Angular',
   vue: 'Vue',
   svelte: 'SvelteKit',
+  react: 'React',
   solid: 'SolidJS',
   astro: 'Astro',
   'web-components': 'Web Components',
@@ -20,7 +21,7 @@ const BACKEND_NAMES: Record<string, string> = {
 /** Turns a slug like "early-childhood" into "Early childhood". */
 export function slugToLabel(slug: string): string {
   const words = slug.split('-').filter(Boolean).join(' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return (words.charAt(0).toUpperCase() + words.slice(1)).replace(/^Ai\b/, 'AI');
 }
 
 export function frameworkName(value: string): string {
