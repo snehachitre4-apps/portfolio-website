@@ -6,9 +6,8 @@ export const site = {
   // Short line shown beside the name in the top bar on wide screens.
   motto: 'Where hobbies become software.',
   links: {
-    // TODO: replace with Sneha's real profile URLs.
     github: 'https://github.com/snehachitre4-apps',
-    linkedin: '#linkedin-coming-soon',
+    linkedin: 'https://www.linkedin.com/in/sneha-chitre/',
   },
   // TODO: replace the placeholder bio with Sneha's own words.
   about: {
