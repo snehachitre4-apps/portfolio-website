@@ -17,7 +17,7 @@ export const site = {
       "I'm a full-stack engineer with 10+ years in IT and 3+ years in .NET Core and React for financial services. At Kansas City Life Insurance, I rebuilt a legacy proposal system in Next.js on .NET Core microservices.",
       "So far I've helped vegetables find good neighbors (Sun & Soil Planner), and I'm now teaching AI agents to live within their means (Burn Rate Tycoon). Next comes Socratic Dialectic, because the unexamined argument is not worth having. Socrates is said to have known only that he knew nothing. I write tests for much the same reason.",
       'Core stack: C#, ASP.NET Core, SQL Server, React, Next.js, Node.js and AWS.',
-      'Off the keyboard: acrylic painting, the night sky, origami, woodworking, the garden and martial arts.',
+      'Off the keyboard: acrylic painting, sketching (anime and otherwise), the night sky, origami, woodworking, the garden and martial arts.',
     ],
   },
   astronomyToolsUrl:

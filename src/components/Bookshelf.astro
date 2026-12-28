@@ -4,6 +4,7 @@ import { getVisibleProjects } from '../lib/visible-projects';
 import { arrangeShelves } from '../lib/projects';
 import BookSpine from './BookSpine.astro';
 import AstronomyBookend from './AstronomyBookend.astro';
+import GalaxyPainting from './GalaxyPainting.astro';
 import ShelfDecor from './ShelfDecor.astro';
 
 const entries = await getVisibleProjects();
@@ -36,6 +37,7 @@ const heights = [90, 97, 86, 94, 88, 95];
           />
         ))}
         {i === shelves.length - 1 && <AstronomyBookend />}
+        {i === shelves.length - 1 && <GalaxyPainting />}
         {i === 0 && <ShelfDecor kind="orrery" />}
         {i === shelves.length - 1 && <ShelfDecor kind="plant" />}
       </ul>

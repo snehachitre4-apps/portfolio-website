@@ -67,3 +67,10 @@ test('nothing scrolls sideways on a small phone', async ({ page }) => {
     expect(width).toBeLessThanOrEqual(320);
   }
 });
+
+test('the artwork is on the page and the galaxy opens Astronomy Tools', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('img', { name: /tree on a dark shore/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /galaxy full of stars/ })).toHaveAttribute('href', /astronomy-tools/);
+  await expect(page.locator('#about figure img')).toHaveCount(5);
+});
