@@ -8,6 +8,7 @@ backendLabel: .NET (ASP.NET Core Minimal API)
 databases: [SQLite, EF Core]
 topics: [woodworking, crafts]
 status: planned
+hidden: true
 shelf: 1
 order: 3
 spineColor: "#7a5230"

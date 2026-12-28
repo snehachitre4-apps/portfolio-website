@@ -8,6 +8,7 @@ backendLabel: Node.js (Next.js Route Handlers)
 databases: [PostgreSQL, Drizzle ORM]
 topics: [acrylic-painting, origami, crafts]
 status: planned
+hidden: true
 shelf: 1
 order: 1
 spineColor: "#b5523b"

@@ -21,7 +21,7 @@ interface Props {
 }
 
 const p = Astro.props;
-const pill = p.onDesk ? (p.status === 'planned' ? 'Up next' : 'On the desk') : { planned: 'Planned', building: 'Building', done: 'Done' }[p.status];
+const pill = p.onDesk && p.status === 'planned' ? 'Up next' : { planned: 'Planned', building: 'In progress', done: 'Done' }[p.status];
 const stack = [shortLabel(p.frontendLabel), p.backendLabel, ...p.databases];
 const num = String(p.number).padStart(2, '0');
 ---

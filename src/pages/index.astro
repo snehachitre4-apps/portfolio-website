@@ -1,6 +1,6 @@
 ---
 // Home: the study room first, then the sleek projects and About sections.
-import { getCollection } from 'astro:content';
+import { getVisibleProjects } from '../lib/visible-projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Room from '../components/Room.astro';
 import RoomWindow from '../components/RoomWindow.astro';
@@ -15,7 +15,7 @@ import { arrangeShelves, pickDeskProject } from '../lib/projects';
 import { shortLabel } from '../lib/labels';
 import { site } from '../data/site';
 
-const projects = (await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }));
+const projects = (await getVisibleProjects()).map((e) => ({ id: e.id, ...e.data }));
 const desk = pickDeskProject(projects);
 // Tiny spines for the "See all projects" button, in shelf order and the real spine colors
 const spines = arrangeShelves(projects).flatMap((shelf) => shelf.projects);
