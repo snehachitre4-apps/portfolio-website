@@ -5,8 +5,8 @@ import { expect, test } from '@playwright/test';
 test('home shows the room with the visible books and projects list', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("Sneha's Workstation");
-  await expect(page.locator('[data-project-id]')).toHaveCount(2);
-  await expect(page.locator('.card')).toHaveCount(2);
+  await expect(page.locator('[data-project-id]')).toHaveCount(3);
+  await expect(page.locator('.card')).toHaveCount(3);
 });
 
 test('clicking a book opens its notebook on the desk', async ({ page }) => {
@@ -25,6 +25,7 @@ test('clicking a book opens its notebook on the desk', async ({ page }) => {
 test('finished work leads and a short list has no filter panel', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.card').first()).toHaveAttribute('id', 'project-sun-and-soil-planner');
+  await expect(page.locator('#project-burn-rate-tycoon')).toContainText('In progress');
   await expect(page.locator('[data-notebook="sun-and-soil-planner"]')).toBeVisible();
   await expect(page.locator('[data-filters]')).toHaveCount(0);
 });
@@ -44,7 +45,7 @@ test('a project page has its details and a way back', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sun & Soil Planner');
   await expect(page.getByRole('navigation', { name: 'More projects' })).toBeVisible();
   await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link').first().click();
-  await expect(page.locator('[data-project-id]')).toHaveCount(2);
+  await expect(page.locator('[data-project-id]')).toHaveCount(3);
 });
 
 test('hidden projects are not published', async ({ page }) => {
