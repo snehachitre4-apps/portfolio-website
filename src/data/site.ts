@@ -1,4 +1,4 @@
-// Site-wide settings. Replace the TODO placeholders when the real values are ready.
+// Site-wide settings: name, tagline, links and the About text.
 
 export const site = {
   name: "Sneha's Workstation",
@@ -9,11 +9,14 @@ export const site = {
     github: 'https://github.com/snehachitre4-apps',
     linkedin: 'https://www.linkedin.com/in/sneha-chitre/',
   },
-  // TODO: replace the placeholder bio with Sneha's own words.
+  // Shown under the "Hi, I'm Sneha" heading, so the text does not repeat the name.
   about: {
     firstName: 'Sneha',
     paragraphs: [
-      'Placeholder bio: a short paragraph about who I am, what I like to build and the kind of role I am looking for.',
+      'Some people garden to get away from their computers. I built a planner for it.',
+      "I'm a full-stack engineer with 10+ years in IT and 3+ years in .NET Core and React for financial services. At Kansas City Life Insurance, I rebuilt a legacy proposal system in Next.js on .NET Core microservices.",
+      "So far I've helped vegetables find good neighbors (Sun & Soil Planner), and I'm now teaching AI agents to live within their means (Burn Rate Tycoon). Next comes Socratic Dialectic, because the unexamined argument is not worth having. Socrates is said to have known only that he knew nothing. I write tests for much the same reason.",
+      'Core stack: C#, ASP.NET Core, SQL Server, React, Next.js, Node.js and AWS.',
       'Off the keyboard: acrylic painting, the night sky, origami, woodworking, the garden and martial arts.',
     ],
   },
