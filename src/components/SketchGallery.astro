@@ -1,0 +1,65 @@
+---
+// A small gallery of Sneha's sketches for the About section: portraits on top, wide drawings below.
+import { Image } from 'astro:assets';
+import eye from '../assets/artwork/sketch-eye.jpg';
+import ironMan from '../assets/artwork/sketch-iron-man.jpg';
+import jiraiya from '../assets/artwork/sketch-jiraiya-and-naruto.jpg';
+import naruto from '../assets/artwork/sketch-naruto.jpg';
+import teamSeven from '../assets/artwork/sketch-team-seven.jpg';
+
+const rows = [
+  [
+    { src: naruto, alt: 'Sketch of Naruto standing with his hands on his hips.' },
+    { src: ironMan, alt: 'Sketch of Iron Man in full armor, walking forward.' },
+    { src: jiraiya, alt: 'Sketch of Jiraiya with an open book while Naruto dozes beside him.' },
+  ],
+  [
+    { src: teamSeven, alt: 'Sketch of Naruto laughing between Sakura and Sasuke.' },
+    { src: eye, alt: 'Realistic shaded study of a human eye and eyebrow.' },
+  ],
+];
+---
+
+<figure class="sketches">
+  {
+    rows.map((row) => (
+      <div class="row">
+        {row.map(({ src, alt }) => (
+          <Image src={src} alt={alt} height={200} densities={[1, 2]} style={`flex-grow: ${src.width / src.height}`} />
+        ))}
+      </div>
+    ))
+  }
+  <figcaption>
+    From my sketchbook: Naruto characters, Iron Man and an eye study. <br />Naruto failed his graduation exam three times and
+    still grew up to lead his village. I think of him whenever a build fails.
+  </figcaption>
+</figure>
+
+<style>
+  .sketches {
+    max-width: 34rem;
+    margin: 0;
+  }
+  /* Each picture grows in proportion to its shape, so a row shares one height */
+  .row {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .row img {
+    display: block;
+    flex-basis: 0;
+    min-width: 0;
+    height: auto;
+    border: 1px solid var(--s-card-line);
+    border-radius: 4px;
+    /* Bright paper is dimmed a little in the evening */
+    filter: brightness(calc(1 - 0.18 * var(--night)));
+  }
+  figcaption {
+    line-height: 1.5;
+    font-size: var(--text-sm);
+    color: var(--s-muted);
+  }
+</style>

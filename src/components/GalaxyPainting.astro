@@ -1,0 +1,51 @@
+---
+// Sneha's acrylic galaxy, standing on the shelf beside the Astronomy Tools volume and linking to the same place.
+import { Image } from 'astro:assets';
+import galaxy from '../assets/artwork/galaxy.jpg';
+import { site } from '../data/site';
+---
+
+<li class="galaxy">
+  <a
+    href={site.astronomyToolsUrl}
+    target="_blank"
+    rel="noopener"
+    data-peek-title="Galaxy"
+    data-peek-text="My acrylic painting. Opens Astronomy Tools in a new tab."
+  >
+    <Image
+      src={galaxy}
+      alt="Acrylic painting by Sneha of a blue and violet galaxy full of stars. Opens Astronomy Tools in a new tab."
+      width={112}
+      densities={[1, 2, 3]}
+      loading="eager"
+    />
+  </a>
+</li>
+
+<style>
+  .galaxy {
+    flex: none;
+    margin-left: var(--space-2);
+  }
+  a {
+    display: block;
+    /* Shrinks on the narrowest phones so the shelf never needs to scroll */
+    width: clamp(3.4rem, 100vw - 16.5rem, clamp(6rem, 9vw, 7rem));
+    padding: 0.35rem;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #d8b23c, #b38a1f);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.2),
+      0 3px 8px rgb(30 15 5 / 0.4);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  a:hover {
+    transform: translateY(-4px);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

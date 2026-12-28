@@ -1,6 +1,7 @@
 ---
 // About: a short intro (text lives in src/data/site.ts) and quick facts built from the finished projects.
 import { getVisibleProjects } from '../lib/visible-projects';
+import SketchGallery from './SketchGallery.astro';
 import { site } from '../data/site';
 import { backendName, frameworkName } from '../lib/labels';
 
@@ -16,11 +17,12 @@ const facts = [
 
 <section class="about" id="about" aria-labelledby="about-heading">
   <div class="wrap">
-    <div>
+    <div class="intro">
       <p class="eyebrow">About</p>
       <h2 id="about-heading">Hi, I'm <em>{site.about.firstName}</em></h2>
       {site.about.paragraphs.map((text) => <p>{text}</p>)}
     </div>
+    <div class="gallery"><SketchGallery /></div>
     <dl class="facts">
       {facts.map((f) => (<div><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
       <div>
@@ -48,7 +50,15 @@ const facts = [
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: var(--space-5);
+    grid-template-rows: auto 1fr;
     align-items: start;
+  }
+  /* Sketches follow the hobbies line on phones; on wide screens they sit under the facts */
+  .intro {
+    grid-row: span 2;
+  }
+  .gallery {
+    grid-area: 2 / 2;
   }
   .eyebrow {
     margin: 0 0 0.6rem;
@@ -111,6 +121,10 @@ const facts = [
   @media (max-width: 45rem) {
     .wrap {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .intro,
+    .gallery {
+      grid-area: auto;
     }
   }
 </style>
