@@ -8,6 +8,7 @@ backendLabel: Node.js (NestJS)
 databases: [PostgreSQL, Prisma]
 topics: [ancient-architecture, astronomy, science]
 status: planned
+hidden: true
 shelf: 1
 order: 2
 spineColor: "#c9a227"

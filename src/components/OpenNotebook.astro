@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { id, onDesk, visible, title, pitch, status, tags, milestones, repoUrl, demoUrl } = Astro.props;
-const kicker = !onDesk ? 'From the shelf' : status === 'planned' ? 'Up next on the desk' : 'Currently building';
+const kicker = !onDesk ? 'From the shelf' : { planned: 'Up next on the desk', building: 'In progress on the desk', done: 'Finished and live' }[status];
 ---
 
 <article class="notebook" aria-labelledby={`desk-title-${id}`} data-notebook={id} tabindex="-1" hidden={!visible}>

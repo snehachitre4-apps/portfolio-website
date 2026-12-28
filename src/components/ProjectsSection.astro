@@ -1,13 +1,15 @@
 ---
-// Projects section below the room: a numbered chapter index, with a sticky filter index beside it on wide screens.
-import { getCollection } from 'astro:content';
+// Projects section below the room: a numbered chapter index, with a sticky filter index beside it on wide screens once the list is long enough.
+import { getVisibleProjects } from '../lib/visible-projects';
 import { indexOrder } from '../lib/projects';
 import { buildFilterOptions } from '../lib/filters';
 import { backendName, frameworkName, slugToLabel } from '../lib/labels';
 import ProjectCard from './ProjectCard.astro';
 
-// Up-next first, then in progress, planned and done (see indexOrder)
-const projects = indexOrder((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data })));
+// Desk project first, then done, in progress and planned (see indexOrder)
+const projects = indexOrder((await getVisibleProjects()).map((e) => ({ id: e.id, ...e.data })));
+// A short list is easier to scan than to filter
+const showFilters = projects.length >= 5;
 const options = buildFilterOptions(projects);
 const groups = [
   { key: 'backends', label: 'Backend', values: options.backends, name: backendName },
@@ -19,14 +21,13 @@ const groups = [
 <section class="projects" id="projects" aria-labelledby="projects-heading">
   <div class="wrap">
     <p class="eyebrow">Projects</p>
-    <h2 id="projects-heading">Seven projects, seven <em>frameworks</em></h2>
+    <h2 id="projects-heading">Software built in small, <em>tested steps</em></h2>
     <p class="lede">
-      Each project pairs a different JavaScript frontend with a backend in Node.js, Python, Java or .NET, built around something
-      I love: painting, astronomy, woodworking, gardening and more.
+      Each project starts from something I care about, and the trade-offs behind it are written down next to the code.
     </p>
 
-    <div class="layout">
-      <aside class="index" aria-label="Filter projects">
+    <div class:list={['layout', { plain: !showFilters }]}>
+      {showFilters && (<aside class="index" aria-label="Filter projects">
         <div class="filters" data-filters>
           {
             groups.map((g) => (
@@ -45,7 +46,7 @@ const groups = [
           <button type="button" class="clear" data-clear hidden>Clear filters</button>
         </div>
         <p class="count" role="status" data-count>Showing all {projects.length} projects</p>
-      </aside>
+      </aside>)}
 
       <div class="list-wrap">
         <ol class="grid" role="list">
@@ -119,6 +120,9 @@ const groups = [
     grid-template-columns: 15rem minmax(0, 1fr);
     gap: 3rem;
     align-items: start;
+  }
+  .layout.plain {
+    grid-template-columns: minmax(0, 1fr);
   }
   .index {
     position: sticky;

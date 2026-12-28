@@ -2,7 +2,7 @@
 
 *Full-stack projects, grown from the things I love.*
 
-My portfolio site, built as a cozy study room. The bookshelf holds my seven portfolio projects. Click a book to open it in the notebook on the desk, turn on the desk lamp for the evening look, then scroll down for a numbered index of every project, with filters and a page per project.
+My portfolio site, built as a cozy study room. The bookshelf holds my portfolio projects. Click a book to open it in the notebook on the desk, turn on the desk lamp for the evening look, then scroll down for a numbered index of every project, with a page per project.
 
 **Live site:** https://snehachitre4-apps.github.io/portfolio-website/
 
@@ -28,6 +28,8 @@ Everything is free and open source.
 - **Projects:** one Markdown file per project in `src/content/projects/`. The frontmatter (title, pitch, stack, topics, status, milestones, spine color, links) is validated by a schema in `src/content.config.ts`, so a typo fails the build instead of reaching the site. The shelf, notebook, cards, filters and project pages are all generated from these files.
 - **Site settings:** name, tagline, links and bio in `src/data/site.ts`.
 - **Look:** every color, font and timing lives in `src/styles/tokens.css`, with day and evening values.
+
+To keep a project in the repo but off the site, add `hidden: true` to its Markdown file; delete the line to show it. Filters appear once five or more projects are visible.
 
 To add a code or demo link to a project, add `repoUrl:` or `demoUrl:` to its Markdown file.
 
@@ -56,7 +58,7 @@ The first time you run the end-to-end tests, install the browser with `npx playw
 
 - **Logic is kept out of the components.** Filtering, shelf order, theme choice, color contrast and URL helpers are small pure functions in `src/lib/`, each with unit tests in `tests/unit/`.
 - **Accessible by default.** Every book, chip and the lamp is a real button with a name screen readers announce. Pages pass an automated axe check in both day and evening. Text contrast is at least 4.5:1 (spine text colors are picked by a tested contrast helper). Motion is turned off for visitors who ask for reduced motion.
-- **Smoke tests** in `tests/e2e/` cover the main journeys: opening a book, filtering, the lamp, a project page, the 404 page, and no sideways scrolling on a 320px phone.
+- **Smoke tests** in `tests/e2e/` cover the main journeys: opening a book, finished work first, the lamp, a project page, hidden projects staying off the site, the 404 page, and no sideways scrolling on a 320px phone.
 - **Day and evening.** The site follows the visitor's system setting. The desk lamp and the top bar switch override it, and the choice is remembered.
 
 ## Deploying

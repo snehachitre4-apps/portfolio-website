@@ -1,10 +1,11 @@
 ---
-// About: a short intro (text lives in src/data/site.ts) and quick facts built from the project data.
-import { getCollection } from 'astro:content';
+// About: a short intro (text lives in src/data/site.ts) and quick facts built from the finished projects.
+import { getVisibleProjects } from '../lib/visible-projects';
 import { site } from '../data/site';
 import { backendName, frameworkName } from '../lib/labels';
 
-const projects = (await getCollection('projects')).map((e) => e.data);
+// Only finished work, so the page never lists technology from projects that are not built yet
+const projects = (await getVisibleProjects()).map((e) => e.data).filter((p) => p.status === 'done');
 const unique = (values: string[]) => [...new Set(values)];
 const facts = [
   { label: 'Frontend', value: unique(projects.map((p) => frameworkName(p.framework))).join(', ') },

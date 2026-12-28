@@ -8,6 +8,7 @@ backendLabel: Java (Spring Boot)
 databases: [MongoDB]
 topics: [martial-arts, meditation]
 status: planned
+hidden: true
 shelf: 2
 order: 1
 spineColor: "#8c2f39"

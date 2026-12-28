@@ -65,7 +65,7 @@ describe('neighbors', () => {
 });
 
 describe('indexOrder', () => {
-  it('puts the desk project first, then building, planned and done, each in shelf order', () => {
+  it('puts the desk project first, then done, building and planned, each in shelf order', () => {
     const list = indexOrder([
       p('done', 1, 1, { status: 'done' }),
       p('planned-b', 2, 1),
@@ -73,7 +73,7 @@ describe('indexOrder', () => {
       p('building', 2, 2, { status: 'building' }),
       p('desk', 2, 3, { onDesk: true }),
     ]);
-    expect(list.map((x) => x.id)).toEqual(['desk', 'building', 'planned-a', 'planned-b', 'done']);
+    expect(list.map((x) => x.id)).toEqual(['desk', 'done', 'building', 'planned-a', 'planned-b']);
   });
 
   it('does not change the input array', () => {

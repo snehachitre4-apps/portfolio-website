@@ -8,6 +8,7 @@ backendLabel: Node.js (Astro server endpoints)
 databases: [SQLite, Drizzle ORM]
 topics: [early-childhood, science, crafts, origami]
 status: planned
+hidden: true
 shelf: 2
 order: 2
 spineColor: "#356c77"

@@ -46,6 +46,8 @@ const projects = defineCollection({
     topics: z.array(z.enum(TOPICS)).min(1),
     status: z.enum(STATUSES),
     onDesk: z.boolean().default(false),
+    /** Hidden projects stay in the repo but are left out of the built site. */
+    hidden: z.boolean().default(false),
     shelf: z.number().int().min(1).max(2),
     order: z.number().int().min(1),
     spineColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'spineColor must be a hex color like #8b5e3c'),

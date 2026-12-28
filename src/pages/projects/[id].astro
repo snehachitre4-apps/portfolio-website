@@ -1,23 +1,24 @@
 ---
 // One page per project, built from src/content/projects/<id>.md.
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getVisibleProjects } from '../../lib/visible-projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { neighbors } from '../../lib/projects';
 import { shortLabel, slugToLabel } from '../../lib/labels';
 import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('projects');
+  const entries = await getVisibleProjects();
   return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
 const p = entry.data;
 const { Content } = await render(entry);
-const all = (await getCollection('projects')).map((e) => ({ id: e.id, ...e.data }));
+const all = (await getVisibleProjects()).map((e) => ({ id: e.id, ...e.data }));
 const { prev, next } = neighbors(all, entry.id);
 const base = import.meta.env.BASE_URL;
-const status = p.onDesk && p.status === 'planned' ? 'Up next' : { planned: 'Planned', building: 'Building', done: 'Done' }[p.status];
+const status = p.onDesk && p.status === 'planned' ? 'Up next' : { planned: 'Planned', building: 'In progress', done: 'Done' }[p.status];
 const stack = [
   { label: 'Frontend', value: p.frontendLabel },
   { label: 'Backend', value: p.backendLabel },
